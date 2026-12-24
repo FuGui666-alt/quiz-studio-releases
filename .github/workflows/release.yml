@@ -36,9 +36,6 @@ jobs:
           export APK_URL SIZE SHA
           export VERSION ASSET TAG REPO
           cat > release-notes.md <<'EOF'
-          Quiz Studio v0.8.1 安卓安装包（适用于 Android 7.0 及以上，覆盖安装保留本地数据）。
-
-          本次更新内容：
           - 更新弹窗与设置页检查更新时直接展示本次更新内容；不强制更新，可稍后自行下载覆盖安装。
           - 首次启动新增非官方与隐私声明，并接入 4 步使用指引；可在设置页选择是否每次启动都显示使用指引。
           - 自建题库新增「分享题库」：可直接生成分享包发给朋友，也可在审核前提交到公共题库。
