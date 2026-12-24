@@ -1,5 +1,9 @@
 name: Publish APK Release
 
+# 发布新版本时：
+# 1. 把新 APK 放到仓库根目录（文件名与下方 ASSET 一致）
+# 2. 修改下方 VERSION / ASSET / TAG，并同步修改 release-notes.md 与 update.json 里的 notes
+# 3. 推送到 main 后会生成 update.json 并创建/更新 Release，App 更新弹窗会展示更新内容
 on:
   push:
     branches: [main]
@@ -18,29 +22,49 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare update.json
+      - name: Prepare release notes and update.json
         env:
-          VERSION: "0.7.0"
-          ASSET: "QuizStudio-v0.7.0.apk"
-          TAG: "v0.7.0"
+          VERSION: "0.8.1"
+          ASSET: "QuizStudio-v0.8.1.apk"
+          TAG: "v0.8.1"
           REPO: ${{ github.repository }}
         run: |
+          test -f "$ASSET"
           APK_URL="https://github.com/${REPO}/releases/download/${TAG}/${ASSET}"
           SIZE=$(stat -c%s "$ASSET")
           SHA=$(sha256sum "$ASSET" | awk '{print $1}')
           export APK_URL SIZE SHA
+          export VERSION ASSET TAG REPO
+          cat > release-notes.md <<'EOF'
+          Quiz Studio v0.8.1 安卓安装包（适用于 Android 7.0 及以上，覆盖安装保留本地数据）。
+
+          本次更新内容：
+          - 更新弹窗与设置页检查更新时直接展示本次更新内容；不强制更新，可稍后自行下载覆盖安装。
+          - 首次启动新增非官方与隐私声明，并接入 4 步使用指引；可在设置页选择是否每次启动都显示使用指引。
+          - 自建题库新增「分享题库」：可直接生成分享包发给朋友，也可在审核前提交到公共题库。
+          - 导入支持 quiz-studio-shared-bank 分享包，并保留学院、时间、来源类型与适用范围。
+          EOF
           python3 - <<'PY'
           import json, os
           apk = os.environ["APK_URL"]
           repo = os.environ["REPO"]
           tag = os.environ["TAG"]
+          version = os.environ["VERSION"]
+          asset = os.environ["ASSET"]
           data = {
-              "version": os.environ["VERSION"],
+              "version": version,
+              "versionName": version,
               "apkUrl": apk,
-              "apkName": os.environ["ASSET"],
+              "apkName": asset,
               "size": int(os.environ["SIZE"]),
               "sha256": os.environ["SHA"],
               "releaseUrl": "https://github.com/%s/releases/tag/%s" % (repo, tag),
+              "notes": [
+                  "更新弹窗与设置页检查更新时直接展示本次更新内容；不强制更新，可稍后自行下载覆盖安装。",
+                  "首次启动新增非官方与隐私声明，并接入 4 步使用指引；可在设置页选择是否每次启动都显示使用指引。",
+                  "自建题库新增「分享题库」：可直接生成分享包发给朋友，也可在审核前提交到公共题库。",
+                  "导入支持 quiz-studio-shared-bank 分享包，并保留学院、时间、来源类型与适用范围。",
+              ],
               "mirrors": [
                   {"label": "GitHub 加速镜像（gh-proxy）", "url": "https://gh-proxy.com/" + apk},
                   {"label": "GitHub 加速镜像（ghfast）", "url": "https://ghfast.top/" + apk},
@@ -53,15 +77,19 @@ jobs:
       - name: Publish APK to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: "0.7.0"
-          ASSET: "QuizStudio-v0.7.0.apk"
-          TAG: "v0.7.0"
+          VERSION: "0.8.1"
+          ASSET: "QuizStudio-v0.8.1.apk"
+          TAG: "v0.8.1"
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" \
+              --title "Quiz Studio v$VERSION" \
+              --notes-file release-notes.md \
+              --latest
             gh release upload "$TAG" "$ASSET" update.json --clobber
           else
             gh release create "$TAG" "$ASSET" update.json \
               --title "Quiz Studio v$VERSION" \
-              --notes "Quiz Studio v$VERSION 安卓安装包（适用于 Android 7.0 及以上，覆盖安装保留本地数据）。新增首次启动非官方/隐私说明、关闭系统自动备份、题库来源类型与适用范围、刷题页逐题纠错、邮件分享审核、更新弹窗备用下载线路、自动检查更新开关、常见问题页；公开版仅内置可公开题库。" \
+              --notes-file release-notes.md \
               --latest
           fi
