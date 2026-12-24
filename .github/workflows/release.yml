@@ -1,0 +1,32 @@
+name: Publish APK Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "QuizStudio-*.apk"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.5.9 >/dev/null 2>&1; then
+            gh release upload v0.5.9 QuizStudio-v0.5.9.apk --clobber
+          else
+            gh release create v0.5.9 QuizStudio-v0.5.9.apk \
+              --title "Quiz Studio v0.5.9" \
+              --notes "Quiz Studio v0.5.9 安卓安装包。内置 8 套新题库（大学物理、电路分析、中国近现代史纲要），可直接覆盖安装 v0.5.8。" \
+              --latest
+          fi
