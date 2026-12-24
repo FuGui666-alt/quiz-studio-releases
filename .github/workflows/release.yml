@@ -21,15 +21,15 @@ jobs:
       - name: Publish APK to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: "0.6.0"
-          ASSET: "QuizStudio-v0.6.0.apk"
-          TAG: "v0.6.0"
+          VERSION: "0.6.1"
+          ASSET: "QuizStudio-v0.6.1.apk"
+          TAG: "v0.6.1"
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$ASSET" --clobber
           else
             gh release create "$TAG" "$ASSET" \
               --title "Quiz Studio v$VERSION" \
-              --notes "Quiz Studio v$VERSION 安卓安装包。新增意见反馈、公共题库与题库分享（需作者审核），启动时自动检查更新并弹窗询问是否更新。可直接覆盖安装旧版本，本地题库与作答记录会保留。" \
+              --notes "Quiz Studio v$VERSION 安卓安装包。内置大学英语 3、中国近现代史纲要与大学物理 6 套统一归入电气与光电工程学院（按适用学生学院归类）；保留意见反馈、公共题库与启动更新弹窗。可直接覆盖安装旧版本，本地题库与作答记录会保留。" \
               --latest
           fi
