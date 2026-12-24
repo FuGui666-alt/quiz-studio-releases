@@ -18,18 +18,50 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Prepare update.json
+        env:
+          VERSION: "0.7.0"
+          ASSET: "QuizStudio-v0.7.0.apk"
+          TAG: "v0.7.0"
+          REPO: ${{ github.repository }}
+        run: |
+          APK_URL="https://github.com/${REPO}/releases/download/${TAG}/${ASSET}"
+          SIZE=$(stat -c%s "$ASSET")
+          SHA=$(sha256sum "$ASSET" | awk '{print $1}')
+          export APK_URL SIZE SHA
+          python3 - <<'PY'
+          import json, os
+          apk = os.environ["APK_URL"]
+          repo = os.environ["REPO"]
+          tag = os.environ["TAG"]
+          data = {
+              "version": os.environ["VERSION"],
+              "apkUrl": apk,
+              "apkName": os.environ["ASSET"],
+              "size": int(os.environ["SIZE"]),
+              "sha256": os.environ["SHA"],
+              "releaseUrl": "https://github.com/%s/releases/tag/%s" % (repo, tag),
+              "mirrors": [
+                  {"label": "GitHub 加速镜像（gh-proxy）", "url": "https://gh-proxy.com/" + apk},
+                  {"label": "GitHub 加速镜像（ghfast）", "url": "https://ghfast.top/" + apk},
+              ],
+          }
+          with open("update.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          PY
+
       - name: Publish APK to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: "0.6.2"
-          ASSET: "QuizStudio-v0.6.2.apk"
-          TAG: "v0.6.2"
+          VERSION: "0.7.0"
+          ASSET: "QuizStudio-v0.7.0.apk"
+          TAG: "v0.7.0"
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$ASSET" --clobber
+            gh release upload "$TAG" "$ASSET" update.json --clobber
           else
-            gh release create "$TAG" "$ASSET" \
+            gh release create "$TAG" "$ASSET" update.json \
               --title "Quiz Studio v$VERSION" \
-              --notes "Quiz Studio v$VERSION 安卓安装包。新增内置《马克思主义基本原理（导论—第7章）》332 题与多项选择题型；所有内置题库增加时间标注（26年冬 / 26年春 / 26年秋 / 往年），归入电气与光电工程学院；保留意见反馈、公共题库与启动更新弹窗。可直接覆盖安装旧版本，本地题库与作答记录会保留。" \
+              --notes "Quiz Studio v$VERSION 安卓安装包（适用于 Android 7.0 及以上，覆盖安装保留本地数据）。新增首次启动非官方/隐私说明、关闭系统自动备份、题库来源类型与适用范围、刷题页逐题纠错、邮件分享审核、更新弹窗备用下载线路、自动检查更新开关、常见问题页；公开版仅内置可公开题库。" \
               --latest
           fi
