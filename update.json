@@ -1,0 +1,20 @@
+{
+  "app": "quiz-studio",
+  "version": "0.13.1",
+  "versionName": "0.13.1",
+  "tag": "v0.13.1",
+  "publishedAt": "2026-12-26",
+  "releaseUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/tag/v0.13.1",
+  "notes": [
+    "Windows 桌面版自动更新检测：更新源改为「公开仓库 update.json 优先、GitHub Release 兜底」，自动识别当前平台并选择 .exe（优先 setup）/ .msi 安装包，不再把安卓 APK 当作桌面版更新包。",
+    "更新弹窗与设置页适配 Windows：显示 Windows 10/11（x64）说明、「下载 Windows 安装包」按钮、安装包大小与 SHA-256 校验值，并提示下载后先退出应用再运行安装包覆盖安装，本地题库与作答记录会保留。",
+    "新增 update.json 分平台字段（windows / android）与多线路下载：支持 gh-proxy 镜像 raw.githubusercontent.com 与 github.com 下载链接，更新检查加入 GitHub Raw update.json，避免国内直连 GitHub API 失败。",
+    "Windows 桌面版外链改由系统默认浏览器打开（Tauri 后端调用系统浏览器），避免在应用窗口内跳转覆盖当前页面。"
+  ],
+  "windows": {
+    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/Quiz%20Studio_0.13.1_x64-setup.exe",
+    "name": "Quiz Studio_0.13.1_x64-setup.exe",
+    "size": 9158365,
+    "sha256": "c85a17ba1d8c78de3b50b03e6d94e57140338be70b8dba7572c3e30e82edb7c0"
+  }
+}

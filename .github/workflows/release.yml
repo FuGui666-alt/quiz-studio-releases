@@ -1,14 +1,15 @@
-name: Publish APK Release
+name: Publish Windows Release
 
 # 发布新版本时：
-# 1. 把新 APK 放到仓库根目录（文件名与下方 ASSET 一致）
-# 2. 修改下方 VERSION / ASSET / TAG，并同步修改 release-notes.md 与 update.json 里的 notes
-# 3. 推送到 main 后会生成 update.json 并创建/更新 Release，App 更新弹窗会展示更新内容
+# 1. 把编译好的 Windows 安装包（.exe / .msi）和 SHA256SUMS.txt 放到 windows/ 目录
+# 2. 更新根目录 update.json 的 version / tag / windows 信息与 notes
+# 3. 推送到 main 后自动创建或更新 GitHub Release，并上传安装包与 update.json
 on:
   push:
     branches: [main]
     paths:
-      - "QuizStudio-*.apk"
+      - "windows/**"
+      - "update.json"
       - ".github/workflows/release.yml"
   workflow_dispatch:
 
@@ -22,76 +23,45 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare release notes and update.json
-        env:
-          VERSION: "0.9.0"
-          ASSET: "QuizStudio-v0.9.0.apk"
-          TAG: "v0.9.0"
-          REPO: ${{ github.repository }}
+      - name: Prepare release notes
         run: |
-          test -f "$ASSET"
-          APK_URL="https://github.com/${REPO}/releases/download/${TAG}/${ASSET}"
-          SIZE=$(stat -c%s "$ASSET")
-          SHA=$(sha256sum "$ASSET" | awk '{print $1}')
-          export APK_URL SIZE SHA
-          export VERSION ASSET TAG REPO
-          cat > release-notes.md <<'EOF'
-          - 新增模拟考试与自定义组卷：选择分节、抽题数量和限时，客观题交卷自动判分，主观题对照参考答案自评，可重练本次错题或导出错题卷。
-          - 新增错题笔记与错因标签（概念不清 / 计算失误 / 审题错误 / 记忆混淆 / 粗心 / 其他）：错题本可按错因筛选，并可导出含题目、答案、解析与笔记的错题卷 HTML。
-          - 新增每日复习计划与间隔重复：答对后按 1、3、7、15、30、60 天安排下次复习，答错约 10 分钟后进入待复习；首页显示今日任务、待复习和连续学习天数，新增「今日复习」页。
-          - 新增每日学习目标（10 / 20 / 30 / 50 / 80 / 100 题）与学习统计：显示今日目标进度和最近 14 天打卡日历。
-          - 题库管理增强：可编辑自建题库名称、简介、学院、时间标注与适用范围，可调整分节顺序，支持重复题检查与一键去重。
-          - 新增全局搜索和浅色 / 深色 / 跟随系统外观主题。
-          - 继续保持不内置任何题库源文件；本地导入刷题、自建题库、分享、备份与更新弹窗等功能不变。
-          EOF
           python3 - <<'PY'
-          import json, os
-          apk = os.environ["APK_URL"]
-          repo = os.environ["REPO"]
-          tag = os.environ["TAG"]
-          version = os.environ["VERSION"]
-          asset = os.environ["ASSET"]
-          data = {
-              "version": version,
-              "versionName": version,
-              "apkUrl": apk,
-              "apkName": asset,
-              "size": int(os.environ["SIZE"]),
-              "sha256": os.environ["SHA"],
-              "releaseUrl": "https://github.com/%s/releases/tag/%s" % (repo, tag),
-              "notes": [
-                  "新增模拟考试与自定义组卷：选择分节、抽题数量和限时，客观题交卷自动判分，主观题对照参考答案自评，可重练本次错题或导出错题卷。",
-                  "新增错题笔记与错因标签（概念不清 / 计算失误 / 审题错误 / 记忆混淆 / 粗心 / 其他）：错题本可按错因筛选，并可导出含题目、答案、解析与笔记的错题卷 HTML。",
-                  "新增每日复习计划与间隔重复：答对后按 1、3、7、15、30、60 天安排下次复习，答错约 10 分钟后进入待复习；首页显示今日任务、待复习和连续学习天数，新增「今日复习」页。",
-                  "新增每日学习目标（10 / 20 / 30 / 50 / 80 / 100 题）与学习统计：显示今日目标进度和最近 14 天打卡日历。",
-                  "题库管理增强：可编辑自建题库名称、简介、学院、时间标注与适用范围，可调整分节顺序，支持重复题检查与一键去重。",
-                  "新增全局搜索和浅色 / 深色 / 跟随系统外观主题。",
-                  "继续保持不内置任何题库源文件；本地导入刷题、自建题库、分享、备份与更新弹窗等功能不变。",
-              ],
-              "mirrors": [
-                  {"label": "GitHub 加速镜像（gh-proxy）", "url": "https://gh-proxy.com/" + apk},
-                  {"label": "GitHub 加速镜像（ghfast）", "url": "https://ghfast.top/" + apk},
-              ],
-          }
-          with open("update.json", "w", encoding="utf-8") as f:
-              json.dump(data, f, ensure_ascii=False, indent=2)
+          import json
+          with open("update.json", encoding="utf-8") as f:
+              data = json.load(f)
+          lines = data.get("notes") or []
+          with open("release-notes.md", "w", encoding="utf-8") as f:
+              for line in lines:
+                  f.write(f"- {line}\n")
           PY
+          cat release-notes.md
 
-      - name: Publish APK to GitHub Release
+      - name: Verify SHA-256 checksums
+        run: |
+          (cd windows && sha256sum -c SHA256SUMS.txt)
+
+      - name: Publish Windows release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: "0.9.0"
-          ASSET: "QuizStudio-v0.9.0.apk"
-          TAG: "v0.9.0"
         run: |
+          VERSION=$(python3 -c "import json;print(json.load(open('update.json',encoding='utf-8'))['version'])")
+          TAG=$(python3 -c "import json;d=json.load(open('update.json',encoding='utf-8'));print(d.get('tag') or 'v'+d['version'])")
+          ASSETS=(update.json)
+          while IFS= read -r -d '' f; do
+            ASSETS+=("$f")
+          done < <(find windows -maxdepth 1 -type f \( -name '*.exe' -o -name '*.msi' -o -name 'SHA256SUMS.txt' \) -print0)
+          if [ ${#ASSETS[@]} -lt 2 ]; then
+            echo "No Windows installer found under windows/" >&2
+            exit 1
+          fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" \
               --title "Quiz Studio v$VERSION" \
               --notes-file release-notes.md \
               --latest
-            gh release upload "$TAG" "$ASSET" update.json --clobber
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
           else
-            gh release create "$TAG" "$ASSET" update.json \
+            gh release create "$TAG" "${ASSETS[@]}" \
               --title "Quiz Studio v$VERSION" \
               --notes-file release-notes.md \
               --latest

@@ -1,55 +1,51 @@
-# Quiz Studio APK 发布页与公共题库目录
+# Quiz Studio 发布页（Windows 桌面版）
 
-本仓库仅提供 Quiz Studio 安卓安装包下载、公共题库目录与反馈入口，不包含应用源码；主源码仓库保持私有。
-
-> **非官方声明**：Quiz Studio 是非皖西学院官方应用，属于学生个人课余作品，与皖西学院及各二级学院、任课教师均无隶属、合作或背书关系。无账号、无统计 SDK，题库与作答记录默认只保存在本机；详细隐私说明见 App「设置 → 关于与作者」。
+本仓库只提供 Quiz Studio 编译好的安装包、更新清单与校验文件，不包含应用源码、题库源文件或作答数据。
 
 ## 最新版本
 
-- 版本：v0.9.0（versionCode 9100，适用于 Android 7.0 及以上）
-- 文件：`QuizStudio-v0.9.0.apk`
-- 大小：约 13.6 MB（14,290,218 字节）
-- SHA-256：`E8C68F168E67D5B60B11E1A34832B765D3A9DB0ABED78E42A8682E618161E3BA`
+- 版本：**v0.13.1**（Windows 10/11 x64）
+- 安装包：`Quiz Studio_0.13.1_x64-setup.exe`
+- 大小：9,158,365 字节（约 8.7 MB）
+- SHA-256：`c85a17ba1d8c78de3b50b03e6d94e57140338be70b8dba7572c3e30e82edb7c0`
+- MSI：`Quiz Studio_0.13.1_x64_en-US.msi`（9,576,448 字节，SHA-256 `33beed1aa30416bea72ac6436df9c15f30e185053e01712bbe5ecdf0fbb3db47`）
 - 更新内容：
-  - 新增模拟考试与自定义组卷：选择分节、抽题数量和限时，客观题交卷自动判分，主观题对照参考答案自评，可重练本次错题或导出错题卷。
-  - 新增错题笔记与错因标签（概念不清 / 计算失误 / 审题错误 / 记忆混淆 / 粗心 / 其他）：错题本可按错因筛选，并可导出含题目、答案、解析与笔记的错题卷 HTML。
-  - 新增每日复习计划与间隔重复：答对后按 1、3、7、15、30、60 天安排下次复习，答错约 10 分钟后进入待复习；首页显示今日任务、待复习和连续学习天数，新增「今日复习」页。
-  - 新增每日学习目标（10 / 20 / 30 / 50 / 80 / 100 题）与学习统计：显示今日目标进度和最近 14 天打卡日历。
-  - 题库管理增强：可编辑自建题库名称、简介、学院、时间标注与适用范围，可调整分节顺序，支持重复题检查与一键去重。
-  - 新增全局搜索和浅色 / 深色 / 跟随系统外观主题。
-  - 继续保持不内置任何题库源文件；本地导入刷题、自建题库、分享、备份与更新弹窗等功能不变。
+  - Windows 桌面版自动更新检测：优先读取本仓库 `update.json`，自动识别 `.exe`（优先 setup）/ `.msi` 安装包，不再把安卓 APK 当作桌面版更新包。
+  - 更新弹窗与设置页显示 Windows 10/11（x64）说明、「下载 Windows 安装包」按钮、安装包大小与 SHA-256 校验值，并提示下载后先退出应用再覆盖安装。
+  - 多线路下载：支持 gh-proxy 镜像 `raw.githubusercontent.com` / `github.com` 链接，更新检查加入 Raw `update.json` 与 GitHub API 兜底。
+  - Windows 外链改由系统默认浏览器打开，避免在应用窗口内跳转覆盖当前页面。
 
 ## 下载
 
-- [前往 Releases 页面下载最新 APK](../../releases/latest)
-- 直链：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.9.0/QuizStudio-v0.9.0.apk>
-- GitHub 打不开时：使用 App 更新弹窗里的备用下载线路，或在浏览器打开 `https://gh-proxy.com/` 加上面的直链地址。
+- [Releases 页面](https://github.com/FuGui666-alt/quiz-studio-releases/releases/latest)
+- Windows 安装包直链：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/Quiz%20Studio_0.13.1_x64-setup.exe>
+- GitHub 打不开时：在链接前加上 `https://gh-proxy.com/`，或使用 App 更新弹窗里的「GitHub 加速镜像」线路。
 
-## 更新说明
+## 安装与更新
 
-- 新版本发布后，App 启动检查更新或在「设置 → 检查更新」发现新版本时会弹出更新确认框，直接展示 `update.json` 中的 `notes` 更新内容，用户可以选择「立即更新」或「暂不更新」，不会强制拦截旧版本。
-- 发布新版本时，修改 `.github/workflows/release.yml` 中的 `VERSION`、`ASSET`、`TAG`、`release-notes.md` 和 `notes` 更新内容，再推送新的 APK 即可自动生成 `update.json` 并发布 Release。
-
-## 公共题库与反馈
-
-- 公共题库目录：`shared-banks/index.json`，当前为空；上架规则见 `shared-banks/README.md`。
-- 题库分享提交：可在 App 保存时选择「分享给大家」，用「邮件发送给作者」把 JSON 分享包发到 `1239429138@qq.com`，或到 [Issues](https://github.com/FuGui666-alt/quiz-studio-releases/issues) 提交。**提交后不会自动公开，需作者审核通过后才会加入公共题库。**
-- 题目纠错：在刷题页点「题目有误？点此纠错」，复制或邮件发送，自动带题库名、分节、题号与当前版本号。
-- 意见反馈：可在 App 内直接提交 GitHub Issue，或发送邮件至 `1239429138@qq.com`。
-
-## 安装与更新说明
-
-1. 在安卓手机上打开下载链接，下载 APK 文件（适用于 Android 7.0 及以上）。
-2. 在文件管理器中点击 APK，按提示允许“安装未知来源应用”。
-3. 装过旧版可直接覆盖安装，本地题库与作答记录会保留；启动时若开启自动检查更新，发现新版本会弹窗展示更新内容并询问是否更新，也可以稍后在设置页手动检查更新。
-4. 卸载、清除应用数据或换机前，请先在 App「设置 → 数据与备份 → 导出备份」保存 JSON 备份（离线 OCR 模型不包含在备份中）。
+1. 先退出正在运行的 Quiz Studio（任务栏或系统托盘确认没有残留进程）。
+2. 双击 `Quiz Studio_0.13.1_x64-setup.exe`，按提示完成安装；已有 v0.13.0 会直接覆盖升级，本地题库与作答记录保留。
+3. 安装后启动应用，在「设置 → 检查更新」应显示「当前已是最新版本（v0.13.1）」。
+4. 之后发布新版本时，应用启动约 1 秒自动检查 `update.json`，发现新版会弹窗展示更新内容；点击「下载 Windows 安装包」后由系统浏览器下载，再退出应用运行安装包即可。
+5. 卸载或重装前，请先在「设置 → 数据与备份」导出 JSON 备份。
 
 ## 校验文件完整性
 
-下载后可在电脑上校验 SHA-256，确认文件与发布版本一致：
+下载后可在 PowerShell 中校验 SHA-256：
 
 ```powershell
-Get-FileHash .\QuizStudio-v0.9.0.apk -Algorithm SHA256
+Get-FileHash ".\Quiz Studio_0.13.1_x64-setup.exe" -Algorithm SHA256
 ```
 
-结果应与上方的 SHA-256 完全一致。
+结果应与上方 SHA-256 完全一致（忽略大小写）。`windows/SHA256SUMS.txt` 同时提供 exe 与 msi 的校验值。
+
+## 自动更新清单
+
+- 根目录 [`update.json`](update.json) 是 Windows 桌面版优先读取的更新清单，包含版本号、更新说明和 `windows.url / name / size / sha256`。
+- `main` 分支的原始文件地址：`https://raw.githubusercontent.com/FuGui666-alt/quiz-studio-releases/main/update.json`（App 会自动走 gh-proxy 镜像再回退直连）。
+- 每次发布新版本时，将编译好的安装包放入 `windows/`、更新 `update.json` 并推送到 `main`，`.github/workflows/release.yml` 会自动创建/更新 GitHub Release 并上传安装包、`update.json` 与校验文件。
+
+## 旧版安卓 APK（遗留）
+
+- v0.9.0 APK 仍保留在仓库根目录：`QuizStudio-v0.9.0.apk`（14,290,218 字节，SHA-256 `E8C68F168E67D5B60B11E1A34832B765D3A9DB0ABED78E42A8682E618161E3BA`），仅作历史版本留档。
+- 新版本安装包与更新已以 Windows 桌面版为主；安卓端请下载对应版本的 APK，不要使用 Windows `.exe` 安装包。
