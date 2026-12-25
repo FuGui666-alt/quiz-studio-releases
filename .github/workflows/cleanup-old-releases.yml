@@ -1,0 +1,28 @@
+name: Cleanup old releases
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cleanup-old-releases.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete old GitHub Releases and tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for tag in v0.8.3 v0.8.1 v0.7.0 v0.6.2 v0.6.1 v0.6.0 v0.5.9; do
+            if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release delete "$tag" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag
+              echo "Deleted release and tag: $tag"
+            else
+              echo "Release already absent: $tag"
+            fi
+          done
