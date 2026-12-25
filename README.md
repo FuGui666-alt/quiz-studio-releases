@@ -5,10 +5,10 @@
 ## 最新版本
 
 - 版本：**v0.13.1**（Windows 10/11 x64）
-- 安装包：`Quiz Studio_0.13.1_x64-setup.exe`
+- 安装包：`Quiz.Studio_0.13.1_x64-setup.exe`
 - 大小：9,158,365 字节（约 8.7 MB）
 - SHA-256：`c85a17ba1d8c78de3b50b03e6d94e57140338be70b8dba7572c3e30e82edb7c0`
-- MSI：`Quiz Studio_0.13.1_x64_en-US.msi`（9,576,448 字节，SHA-256 `33beed1aa30416bea72ac6436df9c15f30e185053e01712bbe5ecdf0fbb3db47`）
+- MSI：`Quiz.Studio_0.13.1_x64_en-US.msi`（9,576,448 字节，SHA-256 `33beed1aa30416bea72ac6436df9c15f30e185053e01712bbe5ecdf0fbb3db47`）
 - 更新内容：
   - Windows 桌面版自动更新检测：优先读取本仓库 `update.json`，自动识别 `.exe`（优先 setup）/ `.msi` 安装包，不再把安卓 APK 当作桌面版更新包。
   - 更新弹窗与设置页显示 Windows 10/11（x64）说明、「下载 Windows 安装包」按钮、安装包大小与 SHA-256 校验值，并提示下载后先退出应用再覆盖安装。
@@ -18,13 +18,13 @@
 ## 下载
 
 - [Releases 页面](https://github.com/FuGui666-alt/quiz-studio-releases/releases/latest)
-- Windows 安装包直链：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/Quiz%20Studio_0.13.1_x64-setup.exe>
+- Windows 安装包直链：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/Quiz.Studio_0.13.1_x64-setup.exe>
 - GitHub 打不开时：在链接前加上 `https://gh-proxy.com/`，或使用 App 更新弹窗里的「GitHub 加速镜像」线路。
 
 ## 安装与更新
 
 1. 先退出正在运行的 Quiz Studio（任务栏或系统托盘确认没有残留进程）。
-2. 双击 `Quiz Studio_0.13.1_x64-setup.exe`，按提示完成安装；已有 v0.13.0 会直接覆盖升级，本地题库与作答记录保留。
+2. 双击 `Quiz.Studio_0.13.1_x64-setup.exe`，按提示完成安装；已有 v0.13.0 会直接覆盖升级，本地题库与作答记录保留。
 3. 安装后启动应用，在「设置 → 检查更新」应显示「当前已是最新版本（v0.13.1）」。
 4. 之后发布新版本时，应用启动约 1 秒自动检查 `update.json`，发现新版会弹窗展示更新内容；点击「下载 Windows 安装包」后由系统浏览器下载，再退出应用运行安装包即可。
 5. 卸载或重装前，请先在「设置 → 数据与备份」导出 JSON 备份。
@@ -34,7 +34,7 @@
 下载后可在 PowerShell 中校验 SHA-256：
 
 ```powershell
-Get-FileHash ".\Quiz Studio_0.13.1_x64-setup.exe" -Algorithm SHA256
+Get-FileHash ".\Quiz.Studio_0.13.1_x64-setup.exe" -Algorithm SHA256
 ```
 
 结果应与上方 SHA-256 完全一致（忽略大小写）。`windows/SHA256SUMS.txt` 同时提供 exe 与 msi 的校验值。
