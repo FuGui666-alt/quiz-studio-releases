@@ -6,20 +6,20 @@
 
 ## 最新版本
 
-- 版本：v0.8.1（versionCode 8101，适用于 Android 7.0 及以上）
-- 文件：`QuizStudio-v0.8.1.apk`
-- 大小：约 13.6 MB（14,281,023 字节）
-- SHA-256：`91BF3784A98B9826327F529A01DEE2AD9427AF2EF21FD3A6BB423B62A1BC3783`
+- 版本：v0.8.3（versionCode 8103，适用于 Android 7.0 及以上）
+- 文件：`QuizStudio-v0.8.3.apk`
+- 大小：约 13.6 MB（14,271,030 字节）
+- SHA-256：`0F0D048433A96D469F4C6081434DA371C6ED9E019D463A7BC3075B1E10E7079C`
 - 更新内容：
-  - 更新弹窗与设置页检查更新时直接展示本次更新内容；不强制更新，可稍后自行下载覆盖安装。
-  - 首次启动新增非官方与隐私声明，并接入 4 步使用指引；可在设置页选择是否每次启动都显示使用指引。
-  - 自建题库新增「分享题库」：可直接生成分享包发给朋友，也可在审核前提交到公共题库。
-  - 导入支持 `quiz-studio-shared-bank` 分享包，并保留学院、时间、来源类型与适用范围。
+  - 不再内置任何题库源文件；应用仅保留本地导入题库、自建题库、分享、备份与更新检查功能。覆盖安装会保留本地数据。
+  - 新增原创 Q 版鲸鱼娘助手「海盐鲸鲸」：首页问候、答题反馈与完成页共 6 种表情状态，全部离线内置，不新增联网或系统权限。
+  - 新增「显示鲸鱼娘助手」与「学习鼓励气泡」设置开关；可在设置页随时关闭，支持系统减少动态效果。
+  - 本地导入、错题本、收藏夹、学习统计与自建题库分享等功能保持可用。
 
 ## 下载
 
 - [前往 Releases 页面下载最新 APK](../../releases/latest)
-- 直链：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.8.1/QuizStudio-v0.8.1.apk>
+- 直链：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.8.3/QuizStudio-v0.8.3.apk>
 - GitHub 打不开时：使用 App 更新弹窗里的备用下载线路，或在浏览器打开 `https://gh-proxy.com/` 加上面的直链地址。
 
 ## 更新说明
@@ -46,7 +46,7 @@
 下载后可在电脑上校验 SHA-256，确认文件与发布版本一致：
 
 ```powershell
-Get-FileHash .\QuizStudio-v0.8.1.apk -Algorithm SHA256
+Get-FileHash .\QuizStudio-v0.8.3.apk -Algorithm SHA256
 ```
 
 结果应与上方的 SHA-256 完全一致。

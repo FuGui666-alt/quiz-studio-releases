@@ -24,9 +24,9 @@ jobs:
 
       - name: Prepare release notes and update.json
         env:
-          VERSION: "0.8.1"
-          ASSET: "QuizStudio-v0.8.1.apk"
-          TAG: "v0.8.1"
+          VERSION: "0.8.3"
+          ASSET: "QuizStudio-v0.8.3.apk"
+          TAG: "v0.8.3"
           REPO: ${{ github.repository }}
         run: |
           test -f "$ASSET"
@@ -36,10 +36,10 @@ jobs:
           export APK_URL SIZE SHA
           export VERSION ASSET TAG REPO
           cat > release-notes.md <<'EOF'
-          - 更新弹窗与设置页检查更新时直接展示本次更新内容；不强制更新，可稍后自行下载覆盖安装。
-          - 首次启动新增非官方与隐私声明，并接入 4 步使用指引；可在设置页选择是否每次启动都显示使用指引。
-          - 自建题库新增「分享题库」：可直接生成分享包发给朋友，也可在审核前提交到公共题库。
-          - 导入支持 quiz-studio-shared-bank 分享包，并保留学院、时间、来源类型与适用范围。
+          - 不再内置任何题库源文件；应用仅保留本地导入题库、自建题库、分享、备份与更新检查功能。覆盖安装会保留本地数据。
+          - 新增原创 Q 版鲸鱼娘助手「海盐鲸鲸」：首页问候、答题反馈与完成页共 6 种表情状态，全部离线内置，不新增联网或系统权限。
+          - 新增「显示鲸鱼娘助手」与「学习鼓励气泡」设置开关；可在设置页随时关闭，支持系统减少动态效果。
+          - 本地导入、错题本、收藏夹、学习统计与自建题库分享等功能保持可用。
           EOF
           python3 - <<'PY'
           import json, os
@@ -57,10 +57,10 @@ jobs:
               "sha256": os.environ["SHA"],
               "releaseUrl": "https://github.com/%s/releases/tag/%s" % (repo, tag),
               "notes": [
-                  "更新弹窗与设置页检查更新时直接展示本次更新内容；不强制更新，可稍后自行下载覆盖安装。",
-                  "首次启动新增非官方与隐私声明，并接入 4 步使用指引；可在设置页选择是否每次启动都显示使用指引。",
-                  "自建题库新增「分享题库」：可直接生成分享包发给朋友，也可在审核前提交到公共题库。",
-                  "导入支持 quiz-studio-shared-bank 分享包，并保留学院、时间、来源类型与适用范围。",
+                  "不再内置任何题库源文件；应用仅保留本地导入题库、自建题库、分享、备份与更新检查功能。覆盖安装会保留本地数据。",
+                  "新增原创 Q 版鲸鱼娘助手「海盐鲸鲸」：首页问候、答题反馈与完成页共 6 种表情状态，全部离线内置，不新增联网或系统权限。",
+                  "新增「显示鲸鱼娘助手」与「学习鼓励气泡」设置开关；可在设置页随时关闭，支持系统减少动态效果。",
+                  "本地导入、错题本、收藏夹、学习统计与自建题库分享等功能保持可用。",
               ],
               "mirrors": [
                   {"label": "GitHub 加速镜像（gh-proxy）", "url": "https://gh-proxy.com/" + apk},
@@ -74,9 +74,9 @@ jobs:
       - name: Publish APK to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: "0.8.1"
-          ASSET: "QuizStudio-v0.8.1.apk"
-          TAG: "v0.8.1"
+          VERSION: "0.8.3"
+          ASSET: "QuizStudio-v0.8.3.apk"
+          TAG: "v0.8.3"
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" \
