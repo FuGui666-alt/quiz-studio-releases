@@ -9,12 +9,28 @@
     "Windows 桌面版自动更新检测：更新源改为「公开仓库 update.json 优先、GitHub Release 兜底」，自动识别当前平台并选择 .exe（优先 setup）/ .msi 安装包，不再把安卓 APK 当作桌面版更新包。",
     "更新弹窗与设置页适配 Windows：显示 Windows 10/11（x64）说明、「下载 Windows 安装包」按钮、安装包大小与 SHA-256 校验值，并提示下载后先退出应用再运行安装包覆盖安装，本地题库与作答记录会保留。",
     "新增 update.json 分平台字段（windows / android）与多线路下载：支持 gh-proxy 镜像 raw.githubusercontent.com 与 github.com 下载链接，更新检查加入 GitHub Raw update.json，避免国内直连 GitHub API 失败。",
-    "Windows 桌面版外链改由系统默认浏览器打开（Tauri 后端调用系统浏览器），避免在应用窗口内跳转覆盖当前页面。"
+    "Windows 桌面版外链改由系统默认浏览器打开（Tauri 后端调用系统浏览器），避免在应用窗口内跳转覆盖当前页面。",
+    "安卓端横屏适配：在 1280×720 等短横屏练习页中隐藏键盘提示并压缩题卡与底部操作栏间距，翻译 / 简答输入框与「查看参考译文 / 查看参考答案」按钮首屏完整可见，不再被底部操作栏遮挡。",
+    "修复 Android 9 等旧 WebView 不支持 Intl.Segmenter 时中文关键词回退切分为「奥黛、是一、而富」等跨词碎片的问题，改为按标点、虚词与停用词切分，参考匹配度仍由本地计算。",
+    "安卓 APK 同步支持分平台更新清单与 gh-proxy 镜像下载线路，启动后自动检查公开更新源并在发现新版本时弹窗询问，不强制更新。"
   ],
   "windows": {
     "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/Quiz.Studio_0.13.1_x64-setup.exe",
     "name": "Quiz.Studio_0.13.1_x64-setup.exe",
     "size": 9158365,
     "sha256": "c85a17ba1d8c78de3b50b03e6d94e57140338be70b8dba7572c3e30e82edb7c0"
-  }
+  },
+  "android": {
+    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/QuizStudio-v0.13.1.apk",
+    "name": "QuizStudio-v0.13.1.apk",
+    "size": 14338324,
+    "sha256": "dd2e2ada5933982580617ab787abdcf8f13ead8b43a7de139fadc15c41ec5994",
+    "minSdk": 24,
+    "versionCode": 10110
+  },
+  "apkUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/QuizStudio-v0.13.1.apk",
+  "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/QuizStudio-v0.13.1.apk",
+  "apkName": "QuizStudio-v0.13.1.apk",
+  "size": 14338324,
+  "sha256": "dd2e2ada5933982580617ab787abdcf8f13ead8b43a7de139fadc15c41ec5994"
 }

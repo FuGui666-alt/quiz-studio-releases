@@ -1,14 +1,16 @@
-name: Publish Windows Release
+name: Publish Release
 
 # 发布新版本时：
 # 1. 把编译好的 Windows 安装包（.exe / .msi）和 SHA256SUMS.txt 放到 windows/ 目录
-# 2. 更新根目录 update.json 的 version / tag / windows 信息与 notes
-# 3. 推送到 main 后自动创建或更新 GitHub Release，并上传安装包与 update.json
+# 2. 把编译好的 Android APK 和 SHA256SUMS-android.txt 放到 android/ 目录
+# 3. 更新根目录 update.json 的 version / tag / windows / android 信息与 notes
+# 4. 推送到 main 后自动创建或更新 GitHub Release，并上传全部安装包、校验文件与 update.json
 on:
   push:
     branches: [main]
     paths:
       - "windows/**"
+      - "android/**"
       - "update.json"
       - ".github/workflows/release.yml"
   workflow_dispatch:
@@ -39,8 +41,11 @@ jobs:
       - name: Verify SHA-256 checksums
         run: |
           (cd windows && sha256sum -c SHA256SUMS.txt)
+          if [ -f android/SHA256SUMS-android.txt ]; then
+            (cd android && sha256sum -c SHA256SUMS-android.txt)
+          fi
 
-      - name: Publish Windows release
+      - name: Publish multi-platform release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -49,9 +54,13 @@ jobs:
           ASSETS=(update.json)
           while IFS= read -r -d '' f; do
             ASSETS+=("$f")
-          done < <(find windows -maxdepth 1 -type f \( -name '*.exe' -o -name '*.msi' -o -name 'SHA256SUMS.txt' \) -print0)
-          if [ ${#ASSETS[@]} -lt 2 ]; then
+          done < <(find windows android -maxdepth 1 -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.apk' -o -name 'SHA256SUMS*.txt' \) -print0)
+          if ! printf '%s\n' "${ASSETS[@]}" | grep -q '\.exe$\|\.msi$'; then
             echo "No Windows installer found under windows/" >&2
+            exit 1
+          fi
+          if ! printf '%s\n' "${ASSETS[@]}" | grep -q '\.apk$'; then
+            echo "No Android APK found under android/" >&2
             exit 1
           fi
           if gh release view "$TAG" >/dev/null 2>&1; then
