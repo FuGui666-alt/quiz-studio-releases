@@ -11,12 +11,13 @@
     - 提供推荐标准套件（约 954 MB）和高精度公式增强包（约 639.3 MB 下载 / 701 MB 占用）；高精度公式使用 PP-FormulaNet_plus-L，失败时自动回退标准公式模型。
     - 包含 v0.15.x 修复：Windows 自动更新只读取独立的 `windows/update.json`；修复译码器等电路图被误判为表格、卡诺图等 chart 被丢弃的问题；兼容高精度公式连续下划线输出。
     - 设置页改为左侧分组导航并加入组件摘要入口；导入页改为能力卡片与缺失组件提示；预览页新增核对摘要、公式异常提示与「仅看本节异常题」筛选。
-- Android：**v0.16.0**（Android 7.0 及以上）
+- Android：**v0.19.0**（Android 7.0 及以上）
   - 更新内容：
-    - 修复题库页「导出 JSON」只能拉起系统分享面板、没有本地保存入口的问题：拆分为「保存到本机」与「分享给朋友」；保存走 Android 系统文件保存器，默认文件名为 `QuizStudio-题库名.json`，分享写入专用缓存目录并在 60 秒后自动清理。
-    - 离线公式识别新增「取消识别」：保留已识别结果与未处理公式原图；识别中显示已用时、当前进度与成功数，并逐题刷新结果对照区，完成后显示本次耗时与成功数。
-    - 公式识别结果支持「全部 / 只看未识别、保留原图」筛选与「重试失败项」，失败项显示具体原因；识别过程中逐题把草稿保存到本机 IndexedDB，退出或重启应用后再次进入导入页会自动恢复上次进度。
-    - 修复界面与文案：编辑题库分节题数按完形「空」数统计、二级页面顶栏固定可随时返回、随手记目标提示随选择动态更新、错题本已掌握归档空态提示修正。本次仅更新安卓端，未改动 Windows 电脑端。
+    - v0.19.0 新增「分节管理」重命名与「批量查找与替换」：编辑题库时可直接修改分节名称（1–80 字、同库重名校验），上下移动保留未保存草稿；批量替换支持整个题库或单个分节、区分大小写、预览影响范围、保护图片/公式占位符，并在执行前自动备份、可一键撤销。
+    - v0.19.0 新增「背题模式」与「刷题草稿纸」：分节卡片新增「背题」入口，直接展示各题型答案、解析与参考译文，不写错题本、不更新 FSRS、不计入正确率；练习页可打开半屏草稿纸（黑笔/红笔/橡皮/清空/关闭），同一练习会话切题保留笔画，退出后自动清空。
+    - 包含 v0.18.0 功能：整页拍照拆多题、图片与扫描版 PDF 整页 OCR；FSRS 四档自评与目标记忆保留率，学习热力图、未来 7 天复习负载与记忆保留率曲线；Anki `.apkg` 双向导入导出；图片遮挡椭圆/自由绘制/分组；WebDAV 备份、朗读、智能组卷与可选 AI 辅助。
+    - 包含 v0.17.0 界面升级：首页学习仪表盘、底部导航 3 等分、44px 关键触控目标、语义设计令牌与深色主题完善、题库卡片继续学习入口、练习反馈与考试计时紧急态。
+    - 修复编辑题库后同一分节练习会话未刷新题面的问题，并补齐深色模式设置页「新手使用指引」卡片配色。本次仅更新安卓端，未改动 Windows 电脑端；全量 50 个测试文件 386 项通过，已在雷电模拟器实测。
 
 ## 下载
 
@@ -26,9 +27,9 @@
   - 大小：9,431,816 字节（约 9.0 MiB，轻量主程序，不内置模型组件）
   - SHA-256：`7ad69d860f6bc59cac036b31f83a531e700c652b0425da68f418a32aeb6030c6`
   - 系统要求：Windows 10/11 x64
-- Android APK 直链（v0.16.0）：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.16.0/QuizStudio-v0.16.0.apk>
-  - 大小：18,493,185 字节（约 17.6 MB，内置约 4.5 MB 本机离线 OCR 模型）
-  - SHA-256：`3ca2e9f4f89ae67e452c198409fe0890b956d6623d44bf67d274e5a318a85c81`
+- Android APK 直链（v0.19.0）：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.19.0/QuizStudio-v0.19.0.apk>
+  - 大小：18,874,934 字节（约 18.0 MB）
+  - SHA-256：`3b0f9cb64f41d842668b5ef85b6e72beb71348bc920374d037909506b3ddda80`
   - 最低系统：Android 7.0（API 24）
 - GitHub 打不开时：在 GitHub 链接前加上 `https://gh-proxy.com/`，或使用 App 更新弹窗里的「GitHub 加速镜像」线路。
 
@@ -36,7 +37,7 @@
 
 ### Android
 
-1. 下载 `QuizStudio-v0.16.0.apk` 后点击安装；已安装 v0.15.2 及更早版本的用户可直接覆盖安装，本地题库与作答记录保留。
+1. 下载 `QuizStudio-v0.19.0.apk` 后点击安装；已安装 v0.16.0 及更早版本的用户可直接覆盖安装，本地题库与作答记录保留。
 2. 首次安装需要在系统提示中允许「安装未知应用」。
 3. 之后发布新版本时，应用启动约 1 秒会自动检查根目录 `update.json`，发现新版会弹窗展示更新内容；当前版本已是最新时不弹窗。
 4. 卸载或重装前，请先在「设置 → 数据与备份」导出 JSON 备份。
@@ -55,7 +56,7 @@
 Android（PowerShell）：
 
 ```powershell
-Get-FileHash ".\QuizStudio-v0.16.0.apk" -Algorithm SHA256
+Get-FileHash ".\QuizStudio-v0.19.0.apk" -Algorithm SHA256
 ```
 
 Windows（PowerShell）：
@@ -69,7 +70,7 @@ Get-FileHash ".\Quiz.Studio_0.16.0_x64-setup.exe" -Algorithm SHA256
 ## 自动更新清单
 
 - `windows/update.json`：Windows 桌面版独立更新清单，`platform` 为 `windows`，版本号 `0.16.0`、标签 `win-v0.16.0`，只面向桌面端；Windows 版 App 会优先读取它（`raw.githubusercontent.com` 与 gh-proxy 镜像多线路），不会误读安卓发布流程维护的根目录 `update.json`。
-- 根目录 [`update.json`](update.json)：Android 与旧版客户端使用的更新清单，当前为 **v0.16.0**（安卓最新），保留顶层 `apkUrl / url / apkName / size / sha256` 字段兼容旧安卓弹窗；其中 `windows` 对象已同步指向 Windows v0.16.0 安装包，避免旧版 Windows 客户端误把 APK 当作桌面更新包。
+- 根目录 [`update.json`](update.json)：Android 与旧版客户端使用的更新清单，当前为 **v0.19.0**（安卓最新），保留顶层 `apkUrl / url / apkName / size / sha256` 字段兼容旧安卓弹窗；其中 `windows` 对象仍指向 Windows v0.16.0 安装包，避免旧版 Windows 客户端误把 APK 当作桌面更新包。
 - Windows 专属版本使用 `win-vX.Y.Z` 标签以 **prerelease** 发布（例如 `win-v0.16.0`），不占用 `releases/latest`，因此不会让 Android 端通过 GitHub API 误报有新版；Android 专属版本使用 `vX.Y.Z` 标签以 latest 发布，只含 APK、安卓校验文件与 `update.json`。
 - `main` 分支清单地址：
   - Windows：`https://raw.githubusercontent.com/FuGui666-alt/quiz-studio-releases/main/windows/update.json`
