@@ -1,16 +1,16 @@
 {
   "app": "quiz-studio",
-  "version": "0.15.0",
-  "versionName": "0.15.0",
-  "tag": "v0.15.0",
+  "version": "0.15.1",
+  "versionName": "0.15.1",
+  "tag": "v0.15.1",
   "publishedAt": "2026-12-26",
-  "releaseUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/tag/v0.15.0",
+  "releaseUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/tag/v0.15.1",
   "notes": [
-    "随手记新增「拍照收题」：从相册选择或拍照 → 本机压缩 → 拖动框选题目区域 → 本机离线识别并预填题干、选项、答案、解析 → 人工核对题型、科目标签和目标题库后保存；图片与文字只保存在本机，不上传。",
-    "本机离线 OCR：内置 PP-OCRv6 tiny 识别模型（约 4.5 MB，随 APK 打包，无需下载），在 WebView 内直接识别中文题干与选项；支持识别失败保留原图手填、重新识别 / 重新裁剪 / 重新选图；识别结果自动判断单选、多选、判断、填空、问答题型，可手动改。",
-    "原题图片存入题库媒体并显示在练习、考试、题答对照 HTML 中；支持按题干、选项、标签、解析搜索，支持导出 Anki TSV；答案留空的拍照题标为「待补答案」，练习与模拟考试不计分、不进错题本与 FSRS，补全答案后自动恢复。",
-    "界面与交互修正：首页 5 个快捷入口在横屏 / 平板并排显示不再换行遮挡；拍照收题补充「只框题干和选项、别框入答案/解析」防泄题提示与裁剪后状态说明；搜索结果副标题去掉重复的「拍照收题」；题答对照 HTML 客观题显示完整选项文本。",
-    "本次仅更新安卓端，未改动 Windows 电脑端；全量 38 个测试文件 324 项通过，并在雷电模拟器（Android 9 / WebView 91）完成相册选图、框选裁剪、本机 OCR、保存、练习判分、搜索、HTML / Anki 导出与待补答案实测。"
+    "修复拍照收题：同一行写多个选项（如「A. 甲 B. 乙」）时按 A~H 自动拆分为独立选项，OCR 识别结果不再把四个选项合成两行，保存时不再报「答案字母不在选项中」。",
+    "练习与模拟考试中，拍照题的原题图片默认折叠为「查看原题图片（可能含答案，作答后再展开）」，作答后再点开，避免原图里框入的答案提前泄露。",
+    "编辑题库支持补填拍照问答的待补答案：在「待补答案」卡片填写参考答案并点「补填答案」后立即保存，题目开始正常判分与自评。",
+    "统一「待补答案 / 无答案」标识：分节摘要、答案对照、题答对照 HTML 与错题本文本按题目状态区分显示；重新裁剪后重置 OCR 使用状态。",
+    "本次仅更新安卓端，未改动 Windows 电脑端；全量 39 个测试文件 329 项通过，并在雷电模拟器完成内联选项 OCR、原图折叠、补填拍照问答答案与参考答案收起回归。"
   ],
   "windows": {
     "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe?v=0.14.0",
@@ -19,16 +19,16 @@
     "sha256": "fcc8f2b5db3621601cf78a07ab532e4c7277adcb4631ca0590b22482e9f36dce"
   },
   "android": {
-    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.0/QuizStudio-v0.15.0.apk",
-    "name": "QuizStudio-v0.15.0.apk",
-    "size": 18487157,
-    "sha256": "3f80d0a07123887775067758cc3df5bb0cc424d3ecfaf6800db94df426799bcb",
+    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.1/QuizStudio-v0.15.1.apk",
+    "name": "QuizStudio-v0.15.1.apk",
+    "size": 18488481,
+    "sha256": "b09a8b5813a5addd651b2588e3d190fa279f676212f2247f6b9076427ffdb5e0",
     "minSdk": 24,
-    "versionCode": 10112
+    "versionCode": 10113
   },
-  "apkUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.0/QuizStudio-v0.15.0.apk",
-  "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.0/QuizStudio-v0.15.0.apk",
-  "apkName": "QuizStudio-v0.15.0.apk",
-  "size": 18487157,
-  "sha256": "3f80d0a07123887775067758cc3df5bb0cc424d3ecfaf6800db94df426799bcb"
+  "apkUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.1/QuizStudio-v0.15.1.apk",
+  "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.1/QuizStudio-v0.15.1.apk",
+  "apkName": "QuizStudio-v0.15.1.apk",
+  "size": 18488481,
+  "sha256": "b09a8b5813a5addd651b2588e3d190fa279f676212f2247f6b9076427ffdb5e0"
 }
