@@ -1,0 +1,91 @@
+name: Publish Android Release
+
+# Android 专属版本发布会话：
+# 当根目录 update.json 的版本/tag 与 windows/update.json 不同（例如 Windows 使用 win-v0.14.0 prerelease，
+# Android 使用 v0.14.0 latest），由本工作流单独创建/更新 latest Release，只上传 APK、安卓校验文件与 update.json。
+# 同时更新根 update.json 的 windows 对象时，旧版 Windows 客户端仍能拿到 Windows 安装包，不会被安卓包误导。
+# 若两平台版本与 tag 完全一致（合并发布），本工作流跳过，交给 release.yml 处理。
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "update.json"
+      - ".github/workflows/publish-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Detect Android-only release
+        id: mode
+        run: |
+          python3 - <<'PY'
+          import json, os
+          root = json.load(open("update.json", encoding="utf-8"))
+          win = json.load(open("windows/update.json", encoding="utf-8")) if os.path.exists("windows/update.json") else {}
+          root_tag = root.get("tag") or "v" + str(root.get("version"))
+          win_tag = (win or {}).get("tag") or "win-v" + str((win or {}).get("version"))
+          combined = str(root.get("version")) == str(win.get("version")) and root_tag == win_tag
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f'android_only={"false" if combined else "true"}\n')
+              f.write(f'tag={root_tag}\n')
+              f.write(f'version={root.get("version")}\n')
+          print(f"root_tag={root_tag} win_tag={win_tag} combined={combined}")
+          PY
+
+      - name: Prepare release notes
+        if: steps.mode.outputs.android_only == 'true'
+        run: |
+          python3 - <<'PY'
+          import json
+          root = json.load(open("update.json", encoding="utf-8"))
+          with open("release-notes.md", "w", encoding="utf-8") as f:
+              for line in root.get("notes") or []:
+                  f.write(f"- {line}\n")
+          PY
+
+      - name: Verify Android checksum
+        if: steps.mode.outputs.android_only == 'true'
+        run: |
+          set -euo pipefail
+          (cd android && sha256sum -c SHA256SUMS-android.txt)
+
+      - name: Publish Android release
+        if: steps.mode.outputs.android_only == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.mode.outputs.version }}
+          TAG: ${{ steps.mode.outputs.tag }}
+        run: |
+          set -euo pipefail
+          ASSETS=(update.json android/SHA256SUMS-android.txt)
+          while IFS= read -r -d '' f; do
+            ASSETS+=("$f")
+          done < <(find android -maxdepth 1 -type f -name '*.apk' -print0)
+          if ! printf '%s\n' "${ASSETS[@]}" | grep -q '\.apk$'; then
+            echo "No Android APK found under android/" >&2
+            exit 1
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" \
+              --title "Quiz Studio v$VERSION" \
+              --notes-file release-notes.md \
+              --latest \
+              --prerelease=false
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" \
+              --title "Quiz Studio v$VERSION" \
+              --notes-file release-notes.md \
+              --latest \
+              --target main
+          fi
+          echo "Published Android release $TAG"

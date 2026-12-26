@@ -1,36 +1,33 @@
 {
   "app": "quiz-studio",
-  "version": "0.13.1",
-  "versionName": "0.13.1",
-  "tag": "v0.13.1",
+  "version": "0.14.0",
+  "versionName": "0.14.0",
+  "tag": "v0.14.0",
   "publishedAt": "2026-12-26",
-  "releaseUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/tag/v0.13.1",
+  "releaseUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/tag/v0.14.0",
   "notes": [
-    "Windows 桌面版自动更新检测：更新源改为「公开仓库 update.json 优先、GitHub Release 兜底」，自动识别当前平台并选择 .exe（优先 setup）/ .msi 安装包，不再把安卓 APK 当作桌面版更新包。",
-    "更新弹窗与设置页适配 Windows：显示 Windows 10/11（x64）说明、「下载 Windows 安装包」按钮、安装包大小与 SHA-256 校验值，并提示下载后先退出应用再运行安装包覆盖安装，本地题库与作答记录会保留。",
-    "新增 update.json 分平台字段（windows / android）与多线路下载：支持 gh-proxy 镜像 raw.githubusercontent.com 与 github.com 下载链接，更新检查加入 GitHub Raw update.json，避免国内直连 GitHub API 失败。",
-    "Windows 桌面版外链改由系统默认浏览器打开（Tauri 后端调用系统浏览器），避免在应用窗口内跳转覆盖当前页面。",
-    "安卓端横屏适配：在 1280×720 等短横屏练习页中隐藏键盘提示并压缩题卡与底部操作栏间距，翻译 / 简答输入框与「查看参考译文 / 查看参考答案」按钮首屏完整可见，不再被底部操作栏遮挡。",
-    "修复 Android 9 等旧 WebView 不支持 Intl.Segmenter 时中文关键词回退切分为「奥黛、是一、而富」等跨词碎片的问题，改为按标点、虚词与停用词切分，参考匹配度仍由本地计算。",
-    "安卓 APK 同步支持分平台更新清单与 gh-proxy 镜像下载线路，启动后自动检查公开更新源并在发现新版本时弹窗询问，不强制更新。"
+    "随手记新增「文本挖空卡」：在文本中用 {{答案}} 或 {{c1::答案}} 标记挖空，支持划词挖空与实时预览（公式可用 $...$）；刷题时先隐藏高亮答案，点击空格逐空揭晓、再点重新遮住，也可全部揭晓后自评，自动进入今日复习、FSRS 与 Anki TSV 导出。",
+    "随手记新增「图片遮挡卡」：从相册选择或拍照后在本机压缩保存（最长边 1400px、JPEG，图片不上传），在图上拖动框选 1～30 个遮挡区域、可删除或重画；刷题时点击遮挡块逐块揭晓/重新遮住，再自评并进入 FSRS；模拟考试组卷自动排除图片遮挡分节。",
+    "新增「考试倒计时与复习负载」：统计页可设置考试名称与日期，显示倒计时、今日待复习题数、预计复习分钟、未练题数、考前可完成轮次、未来 7 天到期分布与正确率最低的 3 个薄弱分节；默认只统计「考试用」题库（没有时自动统计全部题库），首页今日任务与今日复习页同步显示考试倒计时快捷入口。",
+    "三项功能均只使用本机数据，不新增联网、账号或系统权限；新增核心逻辑与界面测试，全量 36 个测试文件 309 项通过。"
   ],
   "windows": {
-    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/Quiz.Studio_0.13.1_x64-setup.exe",
-    "name": "Quiz.Studio_0.13.1_x64-setup.exe",
-    "size": 9158365,
-    "sha256": "c85a17ba1d8c78de3b50b03e6d94e57140338be70b8dba7572c3e30e82edb7c0"
+    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe?v=0.14.0",
+    "name": "Quiz.Studio_0.14.0_x64-setup.exe",
+    "size": 519445147,
+    "sha256": "fcc8f2b5db3621601cf78a07ab532e4c7277adcb4631ca0590b22482e9f36dce"
   },
   "android": {
-    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/QuizStudio-v0.13.1.apk",
-    "name": "QuizStudio-v0.13.1.apk",
-    "size": 14338324,
-    "sha256": "dd2e2ada5933982580617ab787abdcf8f13ead8b43a7de139fadc15c41ec5994",
+    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.14.0/QuizStudio-v0.14.0.apk",
+    "name": "QuizStudio-v0.14.0.apk",
+    "size": 14350104,
+    "sha256": "44055d17faeb41752420809d461a26c7941c64753d5863c804f8927d6088e074",
     "minSdk": 24,
-    "versionCode": 10110
+    "versionCode": 10111
   },
-  "apkUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/QuizStudio-v0.13.1.apk",
-  "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.13.1/QuizStudio-v0.13.1.apk",
-  "apkName": "QuizStudio-v0.13.1.apk",
-  "size": 14338324,
-  "sha256": "dd2e2ada5933982580617ab787abdcf8f13ead8b43a7de139fadc15c41ec5994"
+  "apkUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.14.0/QuizStudio-v0.14.0.apk",
+  "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.14.0/QuizStudio-v0.14.0.apk",
+  "apkName": "QuizStudio-v0.14.0.apk",
+  "size": 14350104,
+  "sha256": "44055d17faeb41752420809d461a26c7941c64753d5863c804f8927d6088e074"
 }
