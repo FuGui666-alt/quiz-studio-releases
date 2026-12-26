@@ -14,7 +14,7 @@
     "Windows 自动更新改用独立的 windows/update.json 清单：Windows 专属版本只通知桌面端，不会让仍在使用 v0.13.1 的安卓端误报有新版；原根目录 update.json 继续服务安卓端。"
   ],
   "windows": {
-    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe",
+    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe?v=0.14.0",
     "name": "Quiz.Studio_0.14.0_x64-setup.exe",
     "size": 519445147,
     "sha256": "fcc8f2b5db3621601cf78a07ab532e4c7277adcb4631ca0590b22482e9f36dce"

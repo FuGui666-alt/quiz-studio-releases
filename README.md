@@ -16,8 +16,8 @@
 ## 下载
 
 - [Releases 页面](https://github.com/FuGui666-alt/quiz-studio-releases/releases)
-- **Windows 桌面版 v0.14.0 安装包直链**：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe>
-  - GitHub 打不开时使用 gh-proxy 加速：<https://gh-proxy.com/https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe>
+- **Windows 桌面版 v0.14.0 安装包直链**：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe?v=0.14.0>
+  - GitHub 打不开时使用 gh-proxy 加速：<https://gh-proxy.com/https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe?v=0.14.0>
   - 大小：519,445,147 字节（约 495.4 MiB，安装包内置 MinerU 离线运行时与模型，因此比旧版大）
   - SHA-256：`fcc8f2b5db3621601cf78a07ab532e4c7277adcb4631ca0590b22482e9f36dce`
   - 系统要求：Windows 10/11 x64
