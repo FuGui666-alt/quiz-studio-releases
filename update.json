@@ -26,9 +26,9 @@
   "size": 18874934,
   "sha256": "3b0f9cb64f41d842668b5ef85b6e72beb71348bc920374d037909506b3ddda80",
   "windows": {
-    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.16.0/Quiz.Studio_0.16.0_x64-setup.exe?v=0.16.0",
-    "name": "Quiz.Studio_0.16.0_x64-setup.exe",
-    "size": 9431816,
-    "sha256": "7ad69d860f6bc59cac036b31f83a531e700c652b0425da68f418a32aeb6030c6"
+    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.17.0/Quiz.Studio_0.17.0_x64-setup.exe?v=0.17.0",
+    "name": "Quiz.Studio_0.17.0_x64-setup.exe",
+    "size": 9440433,
+    "sha256": "141fa5273fa695fb8967df58ee78fdc84429e09976be4fd8ac34c862367c74fa"
   }
 }

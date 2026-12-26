@@ -1,22 +1,23 @@
 {
   "app": "quiz-studio",
   "platform": "windows",
-  "version": "0.16.0",
-  "versionName": "0.16.0",
-  "tag": "win-v0.16.0",
-  "publishedAt": "2026-12-26",
-  "releaseUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/tag/win-v0.16.0",
+  "version": "0.17.0",
+  "versionName": "0.17.0",
+  "tag": "win-v0.17.0",
+  "publishedAt": "2026-12-27",
+  "releaseUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/tag/win-v0.17.0",
   "notes": [
-    "Windows 桌面端改为「轻量主程序 + 组件中心」：安装包由约 495 MiB 缩减到约 9 MiB，不再内置约 1.6 GB 运行时和模型；首次安装后按需下载或本地导入组件，不安装也能使用内置快速解析。",
-    "新增桌面端组件中心：提供 MinerU 4.5.2 运行环境、版面检测 v4、PP-OCRv6-small、LynxTSR 表格识别、标准公式和高精度公式 6 个离线组件，支持推荐标准套件、高精度公式增强包、依赖自动补齐、断点续传、取消、镜像回退与 SHA-256 校验。",
-    "高精度公式识别使用 PP-FormulaNet_plus-L（DirectML 显卡编码 + CPU 解码），识别失败或组件缺失时自动回退标准公式模型；组件安装在应用本地数据目录，主程序覆盖升级不会删除已安装模型，删除组件不影响题库和作答记录。",
-    "包含 v0.15.x 修复：Windows 自动更新只读取独立的 windows/update.json，避免被安卓版本号误导；修复译码器等电路图被误判为表格、卡诺图等 chart 被丢弃的问题；兼容高精度公式连续下划线输出。",
-    "设置页改为左侧分组导航并加入组件摘要入口；导入页改为能力卡片与缺失组件提示；预览页新增核对摘要、公式异常提示与「仅看本节异常题」筛选。"
+    "新增分节重命名：题库详情页、编辑题库页与导入预览页均可修改分节名称；保存前统一校验空名称、超过 60 个字符和忽略大小写的重名，重命名只改名称，保留分节 ID、题目、作答记录与复习进度。",
+    "设置页新增 FSRS 目标记忆率：提供 0.85、0.90、0.95 三档，默认 0.90；数值越高下次复习间隔越短，固定间隔模式下该选项禁用，切换后只影响之后的新调度。",
+    "统计页新增首次作答正确率：只统计每题第一次作答，后续重做不覆盖；旧版本没有首次记录的题目显示「—」，不猜测、不补写；分题库与分节表格同步展示首次正确率与已有记录题数。",
+    "统计页新增最近 30 天学习概览：活跃天数、累计作答、当前连续与历史最长连续；历史最长连续按本机全部作答日期计算，不只看最近 30 天。",
+    "界面升级为「海盐蓝 + 薄荷青」视觉体系：统一设计令牌、毛玻璃顶栏、Hero 渐变波纹、玻璃统计卡、题库卡左侧用途色条、分节编号徽章、练习与考试选项及反馈层次；同步适配深色模式、键盘焦点可见与 360px 窄屏。",
+    "保留 v0.16.0 的轻量主程序与组件中心：安装包约 9.0 MiB，不内置模型，本地深度解析与高精度公式组件仍按需下载或本地导入；本次全量 38 个测试文件、339 项测试通过，并完成 Windows 本机验收。"
   ],
   "windows": {
-    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.16.0/Quiz.Studio_0.16.0_x64-setup.exe?v=0.16.0",
-    "name": "Quiz.Studio_0.16.0_x64-setup.exe",
-    "size": 9431816,
-    "sha256": "7ad69d860f6bc59cac036b31f83a531e700c652b0425da68f418a32aeb6030c6"
+    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.17.0/Quiz.Studio_0.17.0_x64-setup.exe?v=0.17.0",
+    "name": "Quiz.Studio_0.17.0_x64-setup.exe",
+    "size": 9440433,
+    "sha256": "141fa5273fa695fb8967df58ee78fdc84429e09976be4fd8ac34c862367c74fa"
   }
 }
