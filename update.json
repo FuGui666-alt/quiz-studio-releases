@@ -1,28 +1,32 @@
 {
   "app": "quiz-studio",
-  "version": "0.15.1",
-  "versionName": "0.15.1",
-  "tag": "v0.15.1",
+  "version": "0.15.2",
+  "versionName": "0.15.2",
+  "tag": "v0.15.2",
   "publishedAt": "2026-12-26",
-  "releaseUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/tag/v0.15.1",
+  "releaseUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/tag/v0.15.2",
   "notes": [
-    "修复拍照收题：同一行写多个选项（如「A. 甲 B. 乙」）时按 A~H 自动拆分为独立选项，OCR 识别结果不再把四个选项合成两行，保存时不再报「答案字母不在选项中」。",
-    "练习与模拟考试中，拍照题的原题图片默认折叠为「查看原题图片（可能含答案，作答后再展开）」，作答后再点开，避免原图里框入的答案提前泄露。",
-    "编辑题库支持补填拍照问答的待补答案：在「待补答案」卡片填写参考答案并点「补填答案」后立即保存，题目开始正常判分与自评。",
-    "统一「待补答案 / 无答案」标识：分节摘要、答案对照、题答对照 HTML 与错题本文本按题目状态区分显示；重新裁剪后重置 OCR 使用状态。",
-    "本次仅更新安卓端，未改动 Windows 电脑端；全量 39 个测试文件 329 项通过，并在雷电模拟器完成内联选项 OCR、原图折叠、补填拍照问答答案与参考答案收起回归。"
+    "修复「设置 → 离线公式识别（可选）」点击下载模型报 Failed to fetch 的问题：下载地址改为公开模型仓库 quiz-studio-models，优先走 gh-proxy 镜像，失败再回退 GitHub Raw。",
+    "模型文件仍为 Pix2Text MFR-1.5 量化 ONNX（encoder、decoder、tokenizer，合计约 51 MB），下载后校验文件大小与 SHA-256 并保存到本机，可完全离线把公式原图识别为 LaTeX。",
+    "本次仅更新安卓端，未改动 Windows 电脑端；全量 40 个测试文件 332 项通过，并在雷电模拟器实测模型下载、校验、安装成功。"
   ],
   "android": {
-    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.1/QuizStudio-v0.15.1.apk",
-    "name": "QuizStudio-v0.15.1.apk",
-    "size": 18488481,
-    "sha256": "b09a8b5813a5addd651b2588e3d190fa279f676212f2247f6b9076427ffdb5e0",
+    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.2/QuizStudio-v0.15.2.apk",
+    "name": "QuizStudio-v0.15.2.apk",
+    "size": 18488657,
+    "sha256": "ea3646e7d25ba098c46697f8a20a9abeaacbb3bff13776acd1821c0017552571",
     "minSdk": 24,
-    "versionCode": 10113
+    "versionCode": 10114
   },
-  "apkUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.1/QuizStudio-v0.15.1.apk",
-  "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.1/QuizStudio-v0.15.1.apk",
-  "apkName": "QuizStudio-v0.15.1.apk",
-  "size": 18488481,
-  "sha256": "b09a8b5813a5addd651b2588e3d190fa279f676212f2247f6b9076427ffdb5e0"
+  "apkUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.2/QuizStudio-v0.15.2.apk",
+  "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.2/QuizStudio-v0.15.2.apk",
+  "apkName": "QuizStudio-v0.15.2.apk",
+  "size": 18488657,
+  "sha256": "ea3646e7d25ba098c46697f8a20a9abeaacbb3bff13776acd1821c0017552571",
+  "windows": {
+    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe?v=0.14.0",
+    "name": "Quiz.Studio_0.14.0_x64-setup.exe",
+    "size": 519445147,
+    "sha256": "fcc8f2b5db3621601cf78a07ab532e4c7277adcb4631ca0590b22482e9f36dce"
+  }
 }
