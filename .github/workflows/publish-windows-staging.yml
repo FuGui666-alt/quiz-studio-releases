@@ -1,0 +1,108 @@
+name: Publish Windows Staging Release
+
+# 仅用于发布 Windows 专属版本（prerelease，不抢占 releases/latest）：
+# 1. 把安装包按 40MB 分卷提交到 windows-staging 分支的 staging/parts/ 目录
+# 2. 同分支放置 windows/update.json（tag=win-vX.Y.Z、platform=windows）与 windows/SHA256SUMS.txt
+# 3. 推送 windows-staging 分支自动触发本工作流：合并分卷、校验大小与 SHA-256，
+#    以 prerelease 创建 GitHub Release 并上传安装包、SHA256SUMS.txt 与 windows/update.json，
+#    成功后自动删除 windows-staging 分支。
+on:
+  push:
+    branches: [windows-staging]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Reassemble and verify installer
+        id: meta
+        run: |
+          python3 - <<'PY'
+          import glob, hashlib, json, os, shutil
+
+          manifest_path = "windows/update.json"
+          with open(manifest_path, encoding="utf-8") as f:
+              data = json.load(f)
+          if data.get("platform") != "windows":
+              raise SystemExit("windows/update.json 缺少 platform=windows")
+          version = str(data["version"])
+          tag = str(data.get("tag") or f"win-v{version}")
+          if not tag.startswith("win-"):
+              raise SystemExit("Windows 专属版本 tag 必须以 win- 开头，避免占用 Android 的 latest Release")
+          win = data["windows"]
+          name = str(win["name"])
+          if "/" in name or "\\" in name:
+              raise SystemExit("安装包文件名不合法")
+          expected_size = int(win["size"])
+          expected_sha = str(win["sha256"]).lower()
+
+          parts = sorted(glob.glob("staging/parts/*.part*"))
+          if not parts:
+              raise SystemExit("staging/parts 下没有分卷文件")
+          out_path = "/tmp/" + name
+          h = hashlib.sha256()
+          total = 0
+          with open(out_path, "wb") as out:
+              for p in parts:
+                  with open(p, "rb") as src:
+                      while True:
+                          chunk = src.read(1024 * 1024)
+                          if not chunk:
+                              break
+                          out.write(chunk)
+                          h.update(chunk)
+                          total += len(chunk)
+          actual_sha = h.hexdigest()
+          print(f"parts={len(parts)} size={total} sha256={actual_sha}")
+          if total != expected_size:
+              raise SystemExit(f"合并后大小不符：实际 {total}，期望 {expected_size}")
+          if actual_sha != expected_sha:
+              raise SystemExit(f"合并后 SHA-256 不符：实际 {actual_sha}，期望 {expected_sha}")
+
+          notes = data.get("notes") or []
+          with open("release-notes.md", "w", encoding="utf-8") as f:
+              for line in notes:
+                  f.write(f"- {line}\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"version={version}\n")
+              f.write(f"tag={tag}\n")
+              f.write(f"name={name}\n")
+              f.write(f"out_path={out_path}\n")
+          PY
+          head -5 release-notes.md
+
+      - name: Publish Windows prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          NAME: ${{ steps.meta.outputs.name }}
+          OUT_PATH: ${{ steps.meta.outputs.out_path }}
+        run: |
+          set -euo pipefail
+          TITLE="Quiz Studio v${VERSION}（Windows 桌面版）"
+          ASSETS=("$OUT_PATH" "windows/SHA256SUMS.txt" "windows/update.json")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" \
+              --title "$TITLE" \
+              --notes-file release-notes.md \
+              --prerelease
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" \
+              --title "$TITLE" \
+              --notes-file release-notes.md \
+              --prerelease \
+              --target main
+          fi
+          echo "Published prerelease $TAG with $NAME"
+
+      - name: Remove staging branch
+        if: success()
+        run: git push origin --delete "$GITHUB_REF_NAME" || true

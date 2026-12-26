@@ -1,2 +1,1 @@
-33beed1aa30416bea72ac6436df9c15f30e185053e01712bbe5ecdf0fbb3db47  Quiz Studio_0.13.1_x64_en-US.msi
-c85a17ba1d8c78de3b50b03e6d94e57140338be70b8dba7572c3e30e82edb7c0  Quiz Studio_0.13.1_x64-setup.exe
+fcc8f2b5db3621601cf78a07ab532e4c7277adcb4631ca0590b22482e9f36dce  Quiz.Studio_0.14.0_x64-setup.exe

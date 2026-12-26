@@ -1,0 +1,22 @@
+{
+  "app": "quiz-studio",
+  "platform": "windows",
+  "version": "0.14.0",
+  "versionName": "0.14.0",
+  "tag": "win-v0.14.0",
+  "publishedAt": "2026-12-26",
+  "releaseUrl": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/tag/win-v0.14.0",
+  "notes": [
+    "Windows 桌面版新增「桌面深度解析（MinerU 4.5 本地引擎）」：安装包内置离线 Python 运行时与 Basic ONNX 模型，可识别扫描版 PDF、图片题库中的文字、LaTeX 公式、表格，并把 PDF 插图 / 电路图按原位置裁切保存；无需联网，安卓端保持轻量版不变。",
+    "导入页新增深度解析开关（仅 Windows 桌面版显示）：默认使用内置快速解析，勾选后优先走本地 MinerU 引擎；未勾选时如果 PDF / 图片没有文字层或切不出题目，会自动尝试一次深度解析，失败仍可回退内置解析并给出原因。",
+    "深度解析结果继续复用现有题目规则层与预览页，所有答案仍只来自原文明确写出的内容，找不到答案就显示「无答案」，不推断、不补写。",
+    "解析规则改进：支持同一行里的 A. B. C. D. 选项与（ A ）答案拆分；支持教材式多级题号（如 9.3.6、10.3.11）切分独立题目；支持题干同一行直接跟「解：/答：」时把题干与答案分开。上述规则同时改善普通 PDF / 文本导入的识别效果。",
+    "Windows 自动更新改用独立的 windows/update.json 清单：Windows 专属版本只通知桌面端，不会让仍在使用 v0.13.1 的安卓端误报有新版；原根目录 update.json 继续服务安卓端。"
+  ],
+  "windows": {
+    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe",
+    "name": "Quiz.Studio_0.14.0_x64-setup.exe",
+    "size": 519445147,
+    "sha256": "fcc8f2b5db3621601cf78a07ab532e4c7277adcb4631ca0590b22482e9f36dce"
+  }
+}

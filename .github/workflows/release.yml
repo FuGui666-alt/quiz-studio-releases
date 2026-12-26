@@ -1,10 +1,14 @@
 name: Publish Release
 
-# 发布新版本时：
+# 合并发布（Windows 与 Android 同一版本）：
 # 1. 把编译好的 Windows 安装包（.exe / .msi）和 SHA256SUMS.txt 放到 windows/ 目录
 # 2. 把编译好的 Android APK 和 SHA256SUMS-android.txt 放到 android/ 目录
 # 3. 更新根目录 update.json 的 version / tag / windows / android 信息与 notes
-# 4. 推送到 main 后自动创建或更新 GitHub Release，并上传全部安装包、校验文件与 update.json
+# 4. 推送到 main 后自动创建或更新 GitHub Release（并设为 latest）
+#
+# Windows 专属版本（windows/update.json 的版本或 tag 与根 update.json 不同）：
+# 由 .github/workflows/publish-windows-staging.yml 以 prerelease 发布，不抢占 releases/latest，
+# 避免仍在使用旧版本的 Android 客户端误报更新。本工作流遇到 Windows 专属版本时跳过发布。
 on:
   push:
     branches: [main]
@@ -28,27 +32,51 @@ jobs:
       - name: Prepare release notes
         run: |
           python3 - <<'PY'
-          import json
+          import json, os
           with open("update.json", encoding="utf-8") as f:
-              data = json.load(f)
+              root = json.load(f)
+          win_path = "windows/update.json"
+          win = json.load(open(win_path, encoding="utf-8")) if os.path.exists(win_path) else None
+          root_tag = root.get("tag") or "v" + str(root.get("version"))
+          win_tag = (win or {}).get("tag") or "win-v" + str((win or {}).get("version"))
+          windows_only = bool(win) and (
+              str(win.get("version")) != str(root.get("version")) or win_tag != root_tag
+          )
+          data = win if windows_only else root
           lines = data.get("notes") or []
           with open("release-notes.md", "w", encoding="utf-8") as f:
               for line in lines:
                   f.write(f"- {line}\n")
+          with open("release-mode.txt", "w", encoding="utf-8") as f:
+              f.write("windows-only" if windows_only else "combined")
           PY
+          echo "mode=$(cat release-mode.txt)"
           cat release-notes.md
 
-      - name: Verify SHA-256 checksums
+      - name: Check release mode
+        id: mode
         run: |
+          MODE=$(cat release-mode.txt)
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          if [ "$MODE" = "windows-only" ]; then
+            echo "Windows 专属版本由 publish-windows-staging.yml 以 prerelease 发布，本工作流跳过。"
+          fi
+
+      - name: Verify SHA-256 checksums
+        if: steps.mode.outputs.mode != 'windows-only'
+        run: |
+          set -euo pipefail
           (cd windows && sha256sum -c SHA256SUMS.txt)
           if [ -f android/SHA256SUMS-android.txt ]; then
             (cd android && sha256sum -c SHA256SUMS-android.txt)
           fi
 
       - name: Publish multi-platform release
+        if: steps.mode.outputs.mode != 'windows-only'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           VERSION=$(python3 -c "import json;print(json.load(open('update.json',encoding='utf-8'))['version'])")
           TAG=$(python3 -c "import json;d=json.load(open('update.json',encoding='utf-8'));print(d.get('tag') or 'v'+d['version'])")
           ASSETS=(update.json)
