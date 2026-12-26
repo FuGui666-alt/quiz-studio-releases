@@ -3,7 +3,7 @@ name: Publish Android Release
 # Android 专属版本发布会话：
 # 当根目录 update.json 的版本/tag 与 windows/update.json 不同（例如 Windows 使用 win-v0.14.0 prerelease，
 # Android 使用 v0.14.0 latest），由本工作流单独创建/更新 latest Release，只上传 APK、安卓校验文件与 update.json。
-# 同时更新根 update.json 的 windows 对象时，旧版 Windows 客户端仍能拿到 Windows 安装包，不会被安卓包误导。
+# 根 update.json 只维护安卓信息；Windows 端固定读取 windows/update.json，避免把安卓版本号配到旧 Windows 安装包。
 # 若两平台版本与 tag 完全一致（合并发布），本工作流跳过，交给 release.yml 处理。
 on:
   push:

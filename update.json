@@ -12,12 +12,6 @@
     "统一「待补答案 / 无答案」标识：分节摘要、答案对照、题答对照 HTML 与错题本文本按题目状态区分显示；重新裁剪后重置 OCR 使用状态。",
     "本次仅更新安卓端，未改动 Windows 电脑端；全量 39 个测试文件 329 项通过，并在雷电模拟器完成内联选项 OCR、原图折叠、补填拍照问答答案与参考答案收起回归。"
   ],
-  "windows": {
-    "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe?v=0.14.0",
-    "name": "Quiz.Studio_0.14.0_x64-setup.exe",
-    "size": 519445147,
-    "sha256": "fcc8f2b5db3621601cf78a07ab532e4c7277adcb4631ca0590b22482e9f36dce"
-  },
   "android": {
     "url": "https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.15.1/QuizStudio-v0.15.1.apk",
     "name": "QuizStudio-v0.15.1.apk",
