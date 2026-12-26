@@ -43,15 +43,15 @@ jobs:
           expected_sha = str(win["sha256"]).lower()
 
           subprocess.run(
-              ["git", "fetch", "origin", "+refs/heads/win-*-part*:refs/remotes/origin/win-*-part*"],
+              ["git", "fetch", "origin", "+refs/heads/*:refs/remotes/origin/*"],
               check=True,
           )
           raw = subprocess.check_output(
-              ["git", "branch", "-r", "--list", "origin/win-*-part*"], text=True
+              ["git", "branch", "-r", "--list", f"origin/{tag}-part*"], text=True
           )
           branches = sorted(b.strip() for b in raw.splitlines() if b.strip())
           if not branches:
-              raise SystemExit("没有找到 win-*-part* 分卷分支")
+              raise SystemExit(f"没有找到 {tag}-part* 分卷分支")
 
           out_path = "/tmp/" + name
           h = hashlib.sha256()
