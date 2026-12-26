@@ -4,13 +4,13 @@
 
 ## 最新版本
 
-- Windows 桌面版：**v0.14.0**（Windows 10/11 x64）
+- Windows 桌面版：**v0.16.0**（Windows 10/11 x64）
   - 更新内容：
-    - 新增「桌面深度解析（MinerU 4.5 本地引擎）」：安装包内置离线 Python 运行时与 Basic ONNX 模型，可识别扫描版 PDF、图片题库中的文字、LaTeX 公式、表格，并把 PDF 插图 / 电路图按原位置裁切保存；无需联网，安卓端保持轻量版不变。
-    - 导入页新增深度解析开关（仅 Windows 桌面版显示）：默认使用内置快速解析，勾选后优先走本地 MinerU 引擎；未勾选时如果 PDF / 图片没有文字层或切不出题目，会自动尝试一次深度解析，失败仍可回退内置解析并给出原因。
-    - 深度解析结果继续复用现有题目规则层与预览页，所有答案仍只来自原文明确写出的内容，找不到答案就显示「无答案」，不推断、不补写。
-    - 解析规则改进：支持同一行里的 A. B. C. D. 选项与（ A ）答案拆分；支持教材式多级题号（如 9.3.6、10.3.11）切分独立题目；支持题干同一行直接跟「解：/答：」时把题干与答案分开。上述规则同时改善普通 PDF / 文本导入的识别效果。
-    - Windows 自动更新改用独立的 `windows/update.json` 清单：Windows 专属版本只通知桌面端，不会让仍在使用 v0.13.1 的安卓端误报有新版；原根目录 `update.json` 继续服务安卓端。
+    - 改为「轻量主程序 + 组件中心」：安装包由约 495 MiB 缩减到约 9 MiB，不再内置约 1.6 GB 的运行时和模型，首次启动不会自动下载任何模型。
+    - 新增桌面端组件中心：列出 MinerU 4.5.2 运行环境、版面检测 v4、PP-OCRv6-small、LynxTSR 表格识别、标准公式和高精度公式 6 个离线组件，支持按需下载、本地导入、校验、删除、断点续传、取消、镜像回退与 SHA-256 校验。
+    - 提供推荐标准套件（约 954 MB）和高精度公式增强包（约 639.3 MB 下载 / 701 MB 占用）；高精度公式使用 PP-FormulaNet_plus-L，失败时自动回退标准公式模型。
+    - 包含 v0.15.x 修复：Windows 自动更新只读取独立的 `windows/update.json`；修复译码器等电路图被误判为表格、卡诺图等 chart 被丢弃的问题；兼容高精度公式连续下划线输出。
+    - 设置页改为左侧分组导航并加入组件摘要入口；导入页改为能力卡片与缺失组件提示；预览页新增核对摘要、公式异常提示与「仅看本节异常题」筛选。
 - Android：**v0.16.0**（Android 7.0 及以上）
   - 更新内容：
     - 修复题库页「导出 JSON」只能拉起系统分享面板、没有本地保存入口的问题：拆分为「保存到本机」与「分享给朋友」；保存走 Android 系统文件保存器，默认文件名为 `QuizStudio-题库名.json`，分享写入专用缓存目录并在 60 秒后自动清理。
@@ -21,10 +21,10 @@
 ## 下载
 
 - [Releases 页面](https://github.com/FuGui666-alt/quiz-studio-releases/releases)
-- **Windows 桌面版 v0.14.0 安装包直链**：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe?v=0.14.0>
-  - GitHub 打不开时使用 gh-proxy 加速：<https://gh-proxy.com/https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.14.0/Quiz.Studio_0.14.0_x64-setup.exe?v=0.14.0>
-  - 大小：519,445,147 字节（约 495.4 MiB，安装包内置 MinerU 离线运行时与模型，因此比旧版大）
-  - SHA-256：`fcc8f2b5db3621601cf78a07ab532e4c7277adcb4631ca0590b22482e9f36dce`
+- **Windows 桌面版 v0.16.0 安装包直链**：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.16.0/Quiz.Studio_0.16.0_x64-setup.exe?v=0.16.0>
+  - GitHub 打不开时使用 gh-proxy 加速：<https://gh-proxy.com/https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/win-v0.16.0/Quiz.Studio_0.16.0_x64-setup.exe?v=0.16.0>
+  - 大小：9,431,816 字节（约 9.0 MiB，轻量主程序，不内置模型组件）
+  - SHA-256：`7ad69d860f6bc59cac036b31f83a531e700c652b0425da68f418a32aeb6030c6`
   - 系统要求：Windows 10/11 x64
 - Android APK 直链（v0.16.0）：<https://github.com/FuGui666-alt/quiz-studio-releases/releases/download/v0.16.0/QuizStudio-v0.16.0.apk>
   - 大小：18,493,185 字节（约 17.6 MB，内置约 4.5 MB 本机离线 OCR 模型）
@@ -44,11 +44,11 @@
 ### Windows
 
 1. 先退出正在运行的 Quiz Studio（任务栏或系统托盘确认没有残留进程）。
-2. 双击 `Quiz.Studio_0.14.0_x64-setup.exe`，按提示完成安装；已有旧版本会直接覆盖升级，本地题库与作答记录保留。
-3. 安装后启动应用，在「设置 → 检查更新」应显示「当前已是最新版本（v0.14.0）」。
-4. 之后发布 Windows 新版本时，应用启动约 1 秒自动检查 `windows/update.json`；点击「下载 Windows 安装包」后由系统浏览器下载（优先 gh-proxy 镜像），再退出应用运行安装包即可。
-5. 首次使用「桌面深度解析」处理多页扫描 PDF 时会比快速解析慢（单页约数秒），结果会缓存到当前导入预览；解析失败会自动回退内置解析并显示原因。
-6. 卸载或重装前，请先在「设置 → 数据与备份」导出 JSON 备份。
+2. 双击 `Quiz.Studio_0.16.0_x64-setup.exe`，按提示完成安装；已有旧版本会直接覆盖升级，本地题库与作答记录保留。
+3. 安装后启动应用，在「设置 → 检查更新」应显示「当前已是最新版本（v0.16.0）」。
+4. 首次使用本地深度解析前，请进入「设置 → 本地解析组件 → 组件中心」按需安装组件：推荐标准套件约 954 MB，高精度公式增强包约 639.3 MB 下载 / 701 MB 占用；不安装也能使用内置快速解析。
+5. 之后发布 Windows 新版本时，应用启动约 1 秒自动检查 `windows/update.json`；点击「下载 Windows 安装包」后由系统浏览器下载（优先 gh-proxy 镜像），再退出应用运行安装包即可，已安装的模型组件不会因此重新下载。
+6. 卸载或重装前，请先在「设置 → 数据与备份」导出 JSON 备份；卸载时不要勾选清除应用数据，否则模型组件和本地记录可能被删除。
 
 ## 校验文件完整性
 
@@ -61,21 +61,21 @@ Get-FileHash ".\QuizStudio-v0.16.0.apk" -Algorithm SHA256
 Windows（PowerShell）：
 
 ```powershell
-Get-FileHash ".\Quiz.Studio_0.14.0_x64-setup.exe" -Algorithm SHA256
+Get-FileHash ".\Quiz.Studio_0.16.0_x64-setup.exe" -Algorithm SHA256
 ```
 
-结果应与上方 SHA-256 完全一致（忽略大小写）。`android/SHA256SUMS-android.txt` 提供 APK 校验值，`windows/SHA256SUMS.txt` 提供 Windows v0.14.0 安装包校验值。
+结果应与上方 SHA-256 完全一致（忽略大小写）。`android/SHA256SUMS-android.txt` 提供 APK 校验值，`windows/SHA256SUMS.txt` 提供 Windows v0.16.0 安装包校验值。
 
 ## 自动更新清单
 
-- `windows/update.json`：Windows 桌面版独立更新清单，`platform` 为 `windows`，版本号与下载地址只面向桌面端；Windows 版 App 会优先读取它（`raw.githubusercontent.com` 与 gh-proxy 镜像多线路），全部失败时才回退根目录 `update.json`。
-- 根目录 [`update.json`](update.json)：Android 与旧版客户端使用的更新清单，当前为 **v0.16.0**，保留顶层 `apkUrl / url / apkName / size / sha256` 字段兼容旧安卓弹窗；其中 `windows` 对象指向 Windows v0.14.0 安装包，避免旧版 Windows 客户端误把 APK 当作桌面更新包。
-- Windows 专属版本使用 `win-vX.Y.Z` 标签以 **prerelease** 发布（例如 `win-v0.14.0`），不占用 `releases/latest`，因此不会让 Android 端通过 GitHub API 误报有新版；Android 专属版本使用 `vX.Y.Z` 标签以 latest 发布，只含 APK、安卓校验文件与 `update.json`。
+- `windows/update.json`：Windows 桌面版独立更新清单，`platform` 为 `windows`，版本号 `0.16.0`、标签 `win-v0.16.0`，只面向桌面端；Windows 版 App 会优先读取它（`raw.githubusercontent.com` 与 gh-proxy 镜像多线路），不会误读安卓发布流程维护的根目录 `update.json`。
+- 根目录 [`update.json`](update.json)：Android 与旧版客户端使用的更新清单，当前为 **v0.16.0**（安卓最新），保留顶层 `apkUrl / url / apkName / size / sha256` 字段兼容旧安卓弹窗；其中 `windows` 对象已同步指向 Windows v0.16.0 安装包，避免旧版 Windows 客户端误把 APK 当作桌面更新包。
+- Windows 专属版本使用 `win-vX.Y.Z` 标签以 **prerelease** 发布（例如 `win-v0.16.0`），不占用 `releases/latest`，因此不会让 Android 端通过 GitHub API 误报有新版；Android 专属版本使用 `vX.Y.Z` 标签以 latest 发布，只含 APK、安卓校验文件与 `update.json`。
 - `main` 分支清单地址：
   - Windows：`https://raw.githubusercontent.com/FuGui666-alt/quiz-studio-releases/main/windows/update.json`
   - Android：`https://raw.githubusercontent.com/FuGui666-alt/quiz-studio-releases/main/update.json`
 - 发布流程：
-  - Windows 专属版本：将安装包分卷放入临时分支 `windows-staging` 的 `staging/parts/`，同分支带上 `windows/update.json` 与 `windows/SHA256SUMS.txt`，推送后 `.github/workflows/publish-windows-staging.yml` 会自动合并、校验 SHA-256、创建 prerelease 并清理临时分支。
+  - Windows 专属版本：先把更新后的 `windows/update.json` 与 `windows/SHA256SUMS.txt` 提交到 `main`；再把安装包作为 `part001.bin` 放入临时分支 `win-vX.Y.Z-part001`，推送临时分支 `windows-staging`（内容同 `main`）触发 `.github/workflows/publish-windows-staging.yml`。工作流会拉取分卷、合并校验、创建 `win-vX.Y.Z` prerelease 并上传安装包、`SHA256SUMS.txt` 与 `update.json`，成功后自动删除 `windows-staging` 与全部分卷分支。
   - 双平台合并版本：将安装包分别放入 `windows/`、`android/`，更新根目录 `update.json` 并推送到 `main`，`.github/workflows/release.yml` 会创建/更新 latest Release。
   - Android 专属版本：将 APK 放入 `android/`、更新 `android/SHA256SUMS-android.txt` 与根目录 `update.json`（`tag` 使用 `vX.Y.Z`），推送到 `main` 后 `.github/workflows/publish-android.yml` 会校验 APK 并创建/更新 latest Release，只上传 Android 资产。
 

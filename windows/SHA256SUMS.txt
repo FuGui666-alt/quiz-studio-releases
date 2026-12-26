@@ -1,1 +1,1 @@
-fcc8f2b5db3621601cf78a07ab532e4c7277adcb4631ca0590b22482e9f36dce  Quiz.Studio_0.14.0_x64-setup.exe
+7ad69d860f6bc59cac036b31f83a531e700c652b0425da68f418a32aeb6030c6  Quiz.Studio_0.16.0_x64-setup.exe
