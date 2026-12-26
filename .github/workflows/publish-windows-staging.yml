@@ -1,11 +1,12 @@
 name: Publish Windows Staging Release
 
 # 仅用于发布 Windows 专属版本（prerelease，不抢占 releases/latest）：
-# 1. 把安装包按 40MB 分卷提交到 windows-staging 分支的 staging/parts/ 目录
-# 2. 同分支放置 windows/update.json（tag=win-vX.Y.Z、platform=windows）与 windows/SHA256SUMS.txt
-# 3. 推送 windows-staging 分支自动触发本工作流：合并分卷、校验大小与 SHA-256，
+# 1. 安装包按 40MB 分卷，分别放到公开仓库的 win-vX.Y.Z-part001 ... win-vX.Y.Z-partNNN 分支，
+#    每个分支根目录只有一个 partNNN.bin（避免 GitHub 单文件 100MB 限制，也便于并行上传/下载）
+# 2. main 分支已放置 windows/update.json（tag=win-vX.Y.Z、platform=windows）与 windows/SHA256SUMS.txt
+# 3. 推送 windows-staging 分支自动触发本工作流：拉取全部分卷分支、合并分卷、校验大小与 SHA-256，
 #    以 prerelease 创建 GitHub Release 并上传安装包、SHA256SUMS.txt 与 windows/update.json，
-#    成功后自动删除 windows-staging 分支。
+#    成功后自动删除 windows-staging 与全部分卷分支。
 on:
   push:
     branches: [windows-staging]
@@ -24,10 +25,9 @@ jobs:
         id: meta
         run: |
           python3 - <<'PY'
-          import glob, hashlib, json, os, shutil
+          import hashlib, json, os, subprocess
 
-          manifest_path = "windows/update.json"
-          with open(manifest_path, encoding="utf-8") as f:
+          with open("windows/update.json", encoding="utf-8") as f:
               data = json.load(f)
           if data.get("platform") != "windows":
               raise SystemExit("windows/update.json 缺少 platform=windows")
@@ -42,24 +42,39 @@ jobs:
           expected_size = int(win["size"])
           expected_sha = str(win["sha256"]).lower()
 
-          parts = sorted(glob.glob("staging/parts/*.part*"))
-          if not parts:
-              raise SystemExit("staging/parts 下没有分卷文件")
+          subprocess.run(
+              ["git", "fetch", "origin", "+refs/heads/win-*-part*:refs/remotes/origin/win-*-part*"],
+              check=True,
+          )
+          raw = subprocess.check_output(
+              ["git", "branch", "-r", "--list", "origin/win-*-part*"], text=True
+          )
+          branches = sorted(b.strip() for b in raw.splitlines() if b.strip())
+          if not branches:
+              raise SystemExit("没有找到 win-*-part* 分卷分支")
+
           out_path = "/tmp/" + name
           h = hashlib.sha256()
           total = 0
           with open(out_path, "wb") as out:
-              for p in parts:
-                  with open(p, "rb") as src:
-                      while True:
-                          chunk = src.read(1024 * 1024)
-                          if not chunk:
-                              break
-                          out.write(chunk)
-                          h.update(chunk)
-                          total += len(chunk)
+              for b in branches:
+                  suffix = b.rsplit("-part", 1)[1]
+                  part_path = f"part{suffix}.bin"
+                  print(f"stream {b}:{part_path}", flush=True)
+                  p = subprocess.Popen(["git", "show", f"{b}:{part_path}"], stdout=subprocess.PIPE)
+                  assert p.stdout is not None
+                  while True:
+                      chunk = p.stdout.read(1024 * 1024)
+                      if not chunk:
+                          break
+                      out.write(chunk)
+                      h.update(chunk)
+                      total += len(chunk)
+                  if p.wait() != 0:
+                      raise SystemExit(f"读取分卷失败: {b}:{part_path}")
+
           actual_sha = h.hexdigest()
-          print(f"parts={len(parts)} size={total} sha256={actual_sha}")
+          print(f"parts={len(branches)} size={total} sha256={actual_sha}")
           if total != expected_size:
               raise SystemExit(f"合并后大小不符：实际 {total}，期望 {expected_size}")
           if actual_sha != expected_sha:
@@ -103,6 +118,13 @@ jobs:
           fi
           echo "Published prerelease $TAG with $NAME"
 
-      - name: Remove staging branch
+      - name: Remove staging branches
         if: success()
-        run: git push origin --delete "$GITHUB_REF_NAME" || true
+        run: |
+          set -euo pipefail
+          PARTS=$(git ls-remote --heads origin 'refs/heads/win-*-part*' | awk '{print $2}' | sed 's#refs/heads/##')
+          BRANCHES=("$GITHUB_REF_NAME")
+          while IFS= read -r b; do
+            [ -n "$b" ] && BRANCHES+=("$b")
+          done <<< "$PARTS"
+          git push origin --delete "${BRANCHES[@]}" || true
