@@ -45,12 +45,12 @@ Quiz Studio 是由富贵恒（GitHub：FuGui666-alt）设计并持续开发的**
 
 | 平台 | 形态 | 当前公开版本 |
 | --- | --- | --- |
-| Android | Capacitor 打包的 APK（Android 7.0 及以上），内置 PP-OCRv6 tiny 兜底 + 组件中心按需下载外部模型 | v0.22.0 |
+| Android | Capacitor 打包的 APK（Android 7.0 及以上），内置 PP-OCRv6 tiny 兜底 + 组件中心按需下载外部模型 | v0.22.1 |
 | Windows 桌面版 | Tauri 2 安装包（Windows 10/11 x64），轻量主程序 + 可选本地组件 | v0.17.0 |
 | Web | 常规站点与单文件离线 HTML | 随源码分支提供 |
 | 离线模型 | 通用公式模型为 Pix2Text MFR-1.5 量化 ONNX 三文件（约 51 MB），Android 另提供轻量/标准/高精度版面、PP-OCRv6 small 与 medium 文字识别、表格与公式组件按需下载 | 公开在 `quiz-studio-models` 及组件直链 |
 
-Android 端从 v0.21.0 起把大模型全部移出安装包：APK 只保留约 4.5 MB 的 PP-OCRv6 tiny 作为无网络兜底，增强版面、标准文字识别、表格识别与公式识别由用户在「设置 → 本地解析组件」自行下载到应用外部目录 `models/`。每个组件带独立清单（版本、大小、SHA-256 与依赖），支持断点续传、安装前校验、互斥组件替换提示、单独删除与一键清空；不下载组件也不影响原有导入、练习、考试、错题本与备份。AI 讲解在 v0.21.0 增加安全 Markdown 与 KaTeX 渲染，公式解析失败时回退为可复制源码。v0.22.0 新增实验性「高精度实验包」：PP-DocLayoutV3 + PP-OCRv6 medium 文字检测/识别 + SLANet-plus + MFR-1.5，约 314.5 MB，由用户按需下载；已安装高精度文字识别时，拍照与整页 OCR 自动优先使用 PP-OCRv6 medium，其次标准 small，未安装时继续使用内置 tiny。
+Android 端从 v0.21.0 起把大模型全部移出安装包：APK 只保留约 4.5 MB 的 PP-OCRv6 tiny 作为无网络兜底，增强版面、标准文字识别、表格识别与公式识别由用户在「设置 → 本地解析组件」自行下载到应用外部目录 `models/`。每个组件带独立清单（版本、大小、SHA-256 与依赖），支持断点续传、安装前校验、互斥组件替换提示、单独删除与一键清空；不下载组件也不影响原有导入、练习、考试、错题本与备份。AI 讲解在 v0.21.0 增加安全 Markdown 与 KaTeX 渲染，公式解析失败时回退为可复制源码。v0.22.0 新增实验性「高精度实验包」：PP-DocLayoutV3 + PP-OCRv6 medium 文字检测/识别 + SLANet-plus + MFR-1.5，约 314.5 MB，由用户按需下载；已安装高精度文字识别时，拍照与整页 OCR 自动优先使用 PP-OCRv6 medium，其次标准 small，未安装时继续使用内置 tiny。v0.22.1 进一步修复双栏试卷阅读顺序与图片重复 OCR，导入双栏图可恢复为同一分节、8 道完整选择题，并修复取消下载误报与组件中心模式标题显示。
 
 Android 与 Windows 各自独立迭代；完整版本变化见 [更新日志](CHANGELOG.md)，安装包与校验值见 [发布页](https://github.com/FuGui666-alt/quiz-studio-releases/releases)。
 
