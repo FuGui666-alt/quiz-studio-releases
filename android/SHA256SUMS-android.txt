@@ -1,1 +1,1 @@
-7447c9fe8dba2cb87e1b982755810ddda1d8df3ff823e8a36c6a7bd2737af3ca  QuizStudio-v0.20.0.apk
+5b931e20b850da8362e26b07a9a0e5a57222ee54c1f42ea067a634709db1eb6e  QuizStudio-v0.21.0.apk
